@@ -434,8 +434,21 @@ ul.tree-ul { list-style: none; padding: 0; }
   border-radius: 6px; padding: 8px 10px; color: var(--text2);
 }
 .card-note code {
-  font-size: 0.9em; background: rgba(129,140,248,.12);
-  color: #a5b4fc; padding: 1px 5px; border-radius: 4px;
+  font-size: 0.9em; font-weight: 700;
+  background: var(--text); color: var(--bg2);
+  padding: 1px 6px; border-radius: 4px;
+}
+kbd {
+  display: inline-block;
+  font-size: 0.88em; font-family: inherit; font-weight: 600;
+  background: var(--bg3);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-bottom: 3px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 7px;
+  line-height: 1.6;
+  white-space: nowrap;
 }
 
 /* ── POPUP ── */

@@ -125,68 +125,68 @@ CARDS['gmail-hotkeys'] = [
    `<p class="card-lead">Клавіатурна навігація по Gmail без миші. Перед використанням потрібно увімкнути гарячі клавіші в налаштуваннях.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>/</code></td><td>Перейти у рядок пошуку</td></tr>
-<tr><td><code>j / k</code></td><td>Наступний / попередній лист у списку</td></tr>
-<tr><td><code>o</code> або <code>Enter</code></td><td>Відкрити виділений лист</td></tr>
-<tr><td><code>u</code></td><td>Повернутись до списку листів</td></tr>
-<tr><td><code>n / p</code></td><td>Наступне / попереднє повідомлення в ланцюжку</td></tr>
-<tr><td><code>?</code></td><td>Показати всі гарячі клавіші</td></tr>
+<tr><td><kbd>/</kbd></td><td>Перейти у рядок пошуку</td></tr>
+<tr><td><kbd>j / k</kbd></td><td>Наступний / попередній лист у списку</td></tr>
+<tr><td><kbd>o</kbd> або <kbd>Enter</kbd></td><td>Відкрити виділений лист</td></tr>
+<tr><td><kbd>u</kbd></td><td>Повернутись до списку листів</td></tr>
+<tr><td><kbd>n / p</kbd></td><td>Наступне / попереднє повідомлення в ланцюжку</td></tr>
+<tr><td><kbd>?</kbd></td><td>Показати всі гарячі клавіші</td></tr>
 </table>
-<div class="card-note">⚠️ Щоб увімкнути: Налаштування → Усі налаштування → Загальні → <strong>Швидкі клавіші → Увімкнути</strong> → Зберегти. Без цього жодна клавіша не спрацює. Гарячі клавіші не працюють, якщо курсор знаходиться в текстовому полі (рядок пошуку, тіло листа). Натисни <code>Escape</code>, щоб вийти з поля.</div>`,
+<div class="card-note">⚠️ Щоб увімкнути: Налаштування → Усі налаштування → Загальні → <strong>Швидкі клавіші → Увімкнути</strong> → Зберегти. Без цього жодна клавіша не спрацює. Гарячі клавіші не працюють, якщо курсор знаходиться в текстовому полі (рядок пошуку, тіло листа). Натисни <kbd>Escape</kbd>, щоб вийти з поля.</div>`,
    'novice'],
 
   ['gh-02', 'Гарячі клавіші: написання листа',
-   `<p class="card-lead">Швидкий доступ до відповіді, пересилання і відправки без кліків мишею. Mac: <code>Cmd</code> замість <code>Ctrl</code>.</p>
+   `<p class="card-lead">Швидкий доступ до відповіді, пересилання і відправки без кліків мишею. Mac: <kbd>Cmd</kbd> замість <kbd>Ctrl</kbd>.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>c</code></td><td>Написати новий лист (спливаюче вікно)</td></tr>
-<tr><td><code>d</code></td><td>Новий лист у новій вкладці браузера</td></tr>
-<tr><td><code>r</code></td><td>Відповісти відправнику</td></tr>
-<tr><td><code>a</code></td><td>Відповісти всім учасникам</td></tr>
-<tr><td><code>f</code></td><td>Переслати лист</td></tr>
-<tr><td><code>Ctrl+Enter</code></td><td>Надіслати лист</td></tr>
-<tr><td><code>Ctrl+Shift+C</code></td><td>Додати в «Копія» (Cc)</td></tr>
-<tr><td><code>Ctrl+Shift+B</code></td><td>Додати в «Прихована» (Bcc)</td></tr>
+<tr><td><kbd>c</kbd></td><td>Написати новий лист (спливаюче вікно)</td></tr>
+<tr><td><kbd>d</kbd></td><td>Новий лист у новій вкладці браузера</td></tr>
+<tr><td><kbd>r</kbd></td><td>Відповісти відправнику</td></tr>
+<tr><td><kbd>a</kbd></td><td>Відповісти всім учасникам</td></tr>
+<tr><td><kbd>f</kbd></td><td>Переслати лист</td></tr>
+<tr><td><kbd>Ctrl+Enter</kbd></td><td>Надіслати лист</td></tr>
+<tr><td><kbd>Ctrl+Shift+C</kbd></td><td>Додати в «Копія» (Cc)</td></tr>
+<tr><td><kbd>Ctrl+Shift+B</kbd></td><td>Додати в «Прихована» (Bcc)</td></tr>
 </table>
-<div class="card-note">⚠️ Клавіші <code>r</code>, <code>a</code>, <code>f</code> спрацьовують лише коли відкрито лист (не зі списку). <code>Ctrl+Enter</code> відправляє одразу без підтвердження — переконайся в правильності адресата перед натисканням. На Mac <code>Cmd+Enter</code>.</div>`,
+<div class="card-note">⚠️ Клавіші <kbd>r</kbd>, <kbd>a</kbd>, <kbd>f</kbd> спрацьовують лише коли відкрито лист (не зі списку). <kbd>Ctrl+Enter</kbd> відправляє одразу без підтвердження — переконайся в правильності адресата перед натисканням. На Mac <kbd>Cmd+Enter</kbd>.</div>`,
    'skilled'],
 
   ['gh-03', 'Гарячі клавіші: дії з листами',
    `<p class="card-lead">Архівування, видалення, мітки і відкладення одним натисканням — прискорює обробку пошти в рази.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>e</code></td><td>Архівувати (прибрати зі «Вхідних»)</td></tr>
-<tr><td><code>#</code></td><td>Видалити в Кошик</td></tr>
-<tr><td><code>!</code></td><td>Позначити як спам</td></tr>
-<tr><td><code>s</code></td><td>Додати / зняти зірочку</td></tr>
-<tr><td><code>Shift+I</code></td><td>Позначити як прочитане</td></tr>
-<tr><td><code>Shift+U</code></td><td>Позначити як непрочитане</td></tr>
-<tr><td><code>b</code></td><td>Відкласти (snooze) — вибір часу</td></tr>
-<tr><td><code>m</code></td><td>Ігнорувати ланцюжок (mute)</td></tr>
-<tr><td><code>v</code></td><td>Перемістити до папки / мітки</td></tr>
-<tr><td><code>l</code></td><td>Присвоїти мітку</td></tr>
-<tr><td><code>z</code></td><td>Скасувати останню дію (undo)</td></tr>
+<tr><td><kbd>e</kbd></td><td>Архівувати (прибрати зі «Вхідних»)</td></tr>
+<tr><td><kbd>#</kbd></td><td>Видалити в Кошик</td></tr>
+<tr><td><kbd>!</kbd></td><td>Позначити як спам</td></tr>
+<tr><td><kbd>s</kbd></td><td>Додати / зняти зірочку</td></tr>
+<tr><td><kbd>Shift+I</kbd></td><td>Позначити як прочитане</td></tr>
+<tr><td><kbd>Shift+U</kbd></td><td>Позначити як непрочитане</td></tr>
+<tr><td><kbd>b</kbd></td><td>Відкласти (snooze) — вибір часу</td></tr>
+<tr><td><kbd>m</kbd></td><td>Ігнорувати ланцюжок (mute)</td></tr>
+<tr><td><kbd>v</kbd></td><td>Перемістити до папки / мітки</td></tr>
+<tr><td><kbd>l</kbd></td><td>Присвоїти мітку</td></tr>
+<tr><td><kbd>z</kbd></td><td>Скасувати останню дію (undo)</td></tr>
 </table>
-<div class="card-note">⚠️ <code>e</code> (архів) ≠ видалення: лист залишається у «Вся пошта» і знаходиться пошуком. <code>#</code> переміщує в Кошик, звідки лист видаляється автоматично через 30 днів. <code>m</code> (mute) ховає ланцюжок — нові відповіді не потраплять у Вхідні. Скасувати mute: знайди лист і натисни <code>Shift+M</code>.</div>`,
+<div class="card-note">⚠️ <kbd>e</kbd> (архів) ≠ видалення: лист залишається у «Вся пошта» і знаходиться пошуком. <kbd>#</kbd> переміщує в Кошик, звідки лист видаляється автоматично через 30 днів. <kbd>m</kbd> (mute) ховає ланцюжок — нові відповіді не потраплять у Вхідні. Скасувати mute: знайди лист і натисни <kbd>Shift+M</kbd>.</div>`,
    'user'],
 
   ['gh-04', 'Гарячі клавіші: масовий вибір і переходи',
    `<p class="card-lead">Масовий вибір листів для групових дій та швидкі переходи між папками без навігаційної панелі.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>*a</code></td><td>Вибрати всі листи на сторінці</td></tr>
-<tr><td><code>*n</code></td><td>Скасувати вибір усіх</td></tr>
-<tr><td><code>*r</code></td><td>Вибрати всі прочитані</td></tr>
-<tr><td><code>*u</code></td><td>Вибрати всі непрочитані</td></tr>
-<tr><td><code>*s</code></td><td>Вибрати зірочкові</td></tr>
-<tr><td><code>gi</code></td><td>Перейти у «Вхідні»</td></tr>
-<tr><td><code>gs</code></td><td>Перейти у «Із зірочкою»</td></tr>
-<tr><td><code>gt</code></td><td>Перейти у «Надіслані»</td></tr>
-<tr><td><code>gd</code></td><td>Перейти у «Чернетки»</td></tr>
-<tr><td><code>ga</code></td><td>Перейти у «Уся пошта»</td></tr>
-<tr><td><code>gl</code></td><td>Перейти до мітки (вводиш назву)</td></tr>
+<tr><td><kbd>*a</kbd></td><td>Вибрати всі листи на сторінці</td></tr>
+<tr><td><kbd>*n</kbd></td><td>Скасувати вибір усіх</td></tr>
+<tr><td><kbd>*r</kbd></td><td>Вибрати всі прочитані</td></tr>
+<tr><td><kbd>*u</kbd></td><td>Вибрати всі непрочитані</td></tr>
+<tr><td><kbd>*s</kbd></td><td>Вибрати зірочкові</td></tr>
+<tr><td><kbd>gi</kbd></td><td>Перейти у «Вхідні»</td></tr>
+<tr><td><kbd>gs</kbd></td><td>Перейти у «Із зірочкою»</td></tr>
+<tr><td><kbd>gt</kbd></td><td>Перейти у «Надіслані»</td></tr>
+<tr><td><kbd>gd</kbd></td><td>Перейти у «Чернетки»</td></tr>
+<tr><td><kbd>ga</kbd></td><td>Перейти у «Уся пошта»</td></tr>
+<tr><td><kbd>gl</kbd></td><td>Перейти до мітки (вводиш назву)</td></tr>
 </table>
-<div class="card-note">⚠️ <code>*</code> — це Shift+8. Масовий вибір (<code>*a</code> тощо) вибирає лише поточну сторінку (50–100 листів). Щоб вибрати більше — після <code>*a</code> з'явиться синє посилання «Вибрати всі бесіди». Переходи <code>g→літера</code>: натисни <code>g</code>, відпусти, потім одразу натисни літеру — не утримуй разом.</div>`,
+<div class="card-note">⚠️ <kbd>*</kbd> — це Shift+8. Масовий вибір (<kbd>*a</kbd> тощо) вибирає лише поточну сторінку (50–100 листів). Щоб вибрати більше — після <kbd>*a</kbd> з'явиться синє посилання «Вибрати всі бесіди». Переходи <kbd>g→літера</kbd>: натисни <kbd>g</kbd>, відпусти, потім одразу натисни літеру — не утримуй разом.</div>`,
    'pro'],
 ];
 
@@ -195,35 +195,35 @@ CARDS['gmail-hotkeys'] = [
 CARDS['gmail-format'] = [
 
   ['gf-01', 'Форматування: базові стилі тексту',
-   `<p class="card-lead">Клавіші для жирного, курсиву, посилань і скидання форматування у вікні написання листа. Mac: <code>Cmd</code> замість <code>Ctrl</code>.</p>
+   `<p class="card-lead">Клавіші для жирного, курсиву, посилань і скидання форматування у вікні написання листа. Mac: <kbd>Cmd</kbd> замість <kbd>Ctrl</kbd>.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>Ctrl+B</code></td><td><strong>Жирний</strong></td></tr>
-<tr><td><code>Ctrl+I</code></td><td><em>Курсив</em></td></tr>
-<tr><td><code>Ctrl+U</code></td><td>Підкреслений</td></tr>
-<tr><td><code>Alt+Shift+5</code></td><td>Закреслений (Mac: Cmd+Shift+X)</td></tr>
-<tr><td><code>Ctrl+K</code></td><td>Вставити / змінити гіперпосилання</td></tr>
-<tr><td><code>Ctrl+\</code></td><td>Прибрати все форматування</td></tr>
+<tr><td><kbd>Ctrl+B</kbd></td><td><strong>Жирний</strong></td></tr>
+<tr><td><kbd>Ctrl+I</kbd></td><td><em>Курсив</em></td></tr>
+<tr><td><kbd>Ctrl+U</kbd></td><td>Підкреслений</td></tr>
+<tr><td><kbd>Alt+Shift+5</kbd></td><td>Закреслений (Mac: Cmd+Shift+X)</td></tr>
+<tr><td><kbd>Ctrl+K</kbd></td><td>Вставити / змінити гіперпосилання</td></tr>
+<tr><td><kbd>Ctrl+\</kbd></td><td>Прибрати все форматування</td></tr>
 </table>
-<div class="card-note">⚠️ Форматування відображається у HTML-листах, але одержувач з поштовим клієнтом без підтримки HTML побачить звичайний текст. <code>Ctrl+\</code> скидає весь стиль виділеного тексту — зручно при вставці з Word. <code>Ctrl+K</code> не працює на порожньому місці — спочатку виділи текст, який стане посиланням.</div>`,
+<div class="card-note">⚠️ Форматування відображається у HTML-листах, але одержувач з поштовим клієнтом без підтримки HTML побачить звичайний текст. <kbd>Ctrl+\</kbd> скидає весь стиль виділеного тексту — зручно при вставці з Word. <kbd>Ctrl+K</kbd> не працює на порожньому місці — спочатку виділи текст, який стане посиланням.</div>`,
    'novice'],
 
   ['gf-02', 'Форматування: списки, відступи, вирівнювання',
-   `<p class="card-lead">Структурування тексту листа: маркери, нумерація, цитати, відступи. Mac: <code>Cmd</code> замість <code>Ctrl</code>.</p>
+   `<p class="card-lead">Структурування тексту листа: маркери, нумерація, цитати, відступи. Mac: <kbd>Cmd</kbd> замість <kbd>Ctrl</kbd>.</p>
 <table class="card-table">
 <tr><th>Клавіша</th><th>Дія</th></tr>
-<tr><td><code>Ctrl+Shift+7</code></td><td>Нумерований список</td></tr>
-<tr><td><code>Ctrl+Shift+8</code></td><td>Маркований список</td></tr>
-<tr><td><code>Ctrl+Shift+9</code></td><td>Цитата (blockquote)</td></tr>
-<tr><td><code>Ctrl+[</code></td><td>Зменшити відступ</td></tr>
-<tr><td><code>Ctrl+]</code></td><td>Збільшити відступ</td></tr>
-<tr><td><code>Ctrl+Shift+L</code></td><td>Вирівняти за лівим краєм</td></tr>
-<tr><td><code>Ctrl+Shift+E</code></td><td>По центру</td></tr>
-<tr><td><code>Ctrl+Shift+R</code></td><td>За правим краєм</td></tr>
-<tr><td><code>Ctrl+Shift++</code></td><td>Збільшити розмір шрифту</td></tr>
-<tr><td><code>Ctrl+Shift+-</code></td><td>Зменшити розмір шрифту</td></tr>
+<tr><td><kbd>Ctrl+Shift+7</kbd></td><td>Нумерований список</td></tr>
+<tr><td><kbd>Ctrl+Shift+8</kbd></td><td>Маркований список</td></tr>
+<tr><td><kbd>Ctrl+Shift+9</kbd></td><td>Цитата (blockquote)</td></tr>
+<tr><td><kbd>Ctrl+[</kbd></td><td>Зменшити відступ</td></tr>
+<tr><td><kbd>Ctrl+]</kbd></td><td>Збільшити відступ</td></tr>
+<tr><td><kbd>Ctrl+Shift+L</kbd></td><td>Вирівняти за лівим краєм</td></tr>
+<tr><td><kbd>Ctrl+Shift+E</kbd></td><td>По центру</td></tr>
+<tr><td><kbd>Ctrl+Shift+R</kbd></td><td>За правим краєм</td></tr>
+<tr><td><kbd>Ctrl+Shift++</kbd></td><td>Збільшити розмір шрифту</td></tr>
+<tr><td><kbd>Ctrl+Shift+-</kbd></td><td>Зменшити розмір шрифту</td></tr>
 </table>
-<div class="card-note">⚠️ Деякі комбінації (<code>Ctrl+[</code>, <code>Ctrl+]</code>) можуть конфліктувати з комбінаціями браузера — якщо не спрацьовує, використовуй панель форматування (кнопка «А» під текстом). Вирівнювання і відступи можуть некоректно відображатись у деяких поштових клієнтах (Outlook 2016 і старіші).</div>`,
+<div class="card-note">⚠️ Деякі комбінації (<kbd>Ctrl+[</kbd>, <kbd>Ctrl+]</kbd>) можуть конфліктувати з комбінаціями браузера — якщо не спрацьовує, використовуй панель форматування (кнопка «А» під текстом). Вирівнювання і відступи можуть некоректно відображатись у деяких поштових клієнтах (Outlook 2016 і старіші).</div>`,
    'skilled'],
 ];
 
