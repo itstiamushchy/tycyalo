@@ -404,6 +404,36 @@ ul.tree-ul { list-style: none; padding: 0; }
 .card-tile:hover .card-tile-star { opacity: 1; }
 .card-tile-star.active { opacity: 1; color: #f59e0b; }
 
+/* ── CARD CONTENT CLASSES ── */
+.card-lead {
+  margin: 0 0 10px; font-size: 0.88em; color: var(--text2);
+  line-height: 1.55; border-left: 3px solid var(--accent);
+  padding-left: 10px;
+}
+.card-table {
+  width: 100%; border-collapse: collapse; font-size: 0.88em;
+}
+.card-table th {
+  text-align: left; padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600; color: var(--text2); font-size: 0.85em;
+}
+.card-table td { padding: 4px 8px; vertical-align: top; }
+.card-table tr:hover td { background: rgba(255,255,255,.03); }
+.card-table code {
+  font-size: 0.9em; background: rgba(129,140,248,.12);
+  color: #a5b4fc; padding: 1px 5px; border-radius: 4px;
+}
+.card-note {
+  margin: 10px 0 0; font-size: 0.83em; line-height: 1.55;
+  background: rgba(234,179,8,.08); border: 1px solid rgba(234,179,8,.25);
+  border-radius: 6px; padding: 8px 10px; color: var(--text2);
+}
+.card-note code {
+  font-size: 0.9em; background: rgba(129,140,248,.12);
+  color: #a5b4fc; padding: 1px 5px; border-radius: 4px;
+}
+
 /* ── POPUP ── */
 .popup-wrap {
   display: none; position: fixed; inset: 0;
