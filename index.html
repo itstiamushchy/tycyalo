@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тицяло — Довідник програм</title>
+<style>
+/* ═══════════════════════════════════════
+   ТЕМИ
+═══════════════════════════════════════ */
+:root {
+  /* Загальні */
+  --sidebar-w: 300px;
+  --radius: 8px;
+  --transition: 0.18s ease;
+
+  /* Ролі (однакові в обох темах) */
+  --role-novice:          #22c55e;
+  --role-skilled:        #eab308;
+  --role-user: #38bdf8;
+  --role-pro:     #ef4444;
+}
+
+[data-theme="dark"] {
+  --bg:        #0f1117;
+  --bg2:       #181b28;
+  --bg3:       #1f2338;
+  --border:    #2b2f4a;
+  --text:      #e2e8f0;
+  --text2:     #94a3b8;
+  --accent:    #818cf8;
+  --accent-bg: #1e1b4b;
+  --header-bg: #0d0f1a;
+  --shadow:    0 2px 8px rgba(0,0,0,.45);
+  --card-bg:   #181b28;
+  --tag-bg:    #1f2338;
+}
+
+[data-theme="light"] {
+  --bg:        #f1f5f9;
+  --bg2:       #ffffff;
+  --bg3:       #f8fafc;
+  --border:    #e2e8f0;
+  --text:      #1e293b;
+  --text2:     #64748b;
+  --accent:    #6366f1;
+  --accent-bg: #eef2ff;
+  --header-bg: #ffffff;
+  --shadow:    0 2px 8px rgba(0,0,0,.10);
+  --card-bg:   #ffffff;
+  --tag-bg:    #f1f5f9;
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ═══════════════════════════════════════
+   HEADER
+═══════════════════════════════════════ */
+#header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 52px;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  box-shadow: var(--shadow);
+  z-index: 10;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+#btn-menu {
+  background: none; border: none; cursor: pointer;
+  font-size: 20px; color: var(--text2); padding: 4px 6px;
+  border-radius: 6px; transition: background var(--transition);
+  flex-shrink: 0;
+}
+#btn-menu:hover { background: var(--bg3); }
+
+#header-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+  color: var(--text);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#header-title span { color: var(--accent); }
+
+#header-stats {
+  font-size: 11px;
+  color: var(--text2);
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+#header-stats b { color: var(--accent); font-weight: 600; }
+
+#btn-theme {
+  background: none; border: 1px solid var(--border);
+  cursor: pointer; font-size: 16px;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); flex-shrink: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+#btn-theme:hover { background: var(--bg3); }
+
+/* ═══════════════════════════════════════
+   BODY LAYOUT
+═══════════════════════════════════════ */
+#body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════
+   SIDEBAR
+═══════════════════════════════════════ */
+#sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width var(--transition), min-width var(--transition),
+              background var(--transition), border-color var(--transition);
+}
+
+#sidebar.collapsed {
+  width: 0;
+  min-width: 0;
+  border-right: none;
+}
+
+#tree-scroll {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px 0 20px;
+}
+#tree-scroll::-webkit-scrollbar { width: 4px; }
+#tree-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── TREE NODES ── */
+ul.tree-ul { list-style: none; padding: 0; }
+
+.node-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  margin: 1px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.35;
+  transition: background var(--transition);
+  user-select: none;
+}
+.node-row:hover  { background: var(--bg3); }
+.node-row.active { background: var(--accent); color: #fff; }
+.node-row.active .node-type-badge { background: rgba(255,255,255,.18); color: #fff; }
+.node-row.active .role-dot { border: 1.5px solid #fff; }
+
+.node-toggle {
+  width: 13px; height: 13px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); font-size: 9px;
+  transition: transform var(--transition);
+}
+.node-toggle.open  { transform: rotate(90deg); }
+.node-toggle.leaf  { visibility: hidden; }
+
+.node-icon  { flex-shrink: 0; font-size: 14px; width: 18px; text-align: center; }
+.node-label { flex: 1; }
+
+.role-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.role-dot.novice          { background: var(--role-novice); }
+.role-dot.skilled        { background: var(--role-skilled); }
+.role-dot.user { background: var(--role-user); }
+.role-dot.pro     { background: var(--role-pro); }
+
+.node-type-badge {
+  font-size: 9px; padding: 1px 5px; border-radius: 3px;
+  background: var(--tag-bg); color: var(--text2);
+  flex-shrink: 0; text-transform: uppercase; letter-spacing: .4px;
+}
+
+/* depth styling */
+.depth-0 > .node-row { font-size: 14px; font-weight: 700; padding: 7px 10px; }
+.depth-1 > .node-row { font-weight: 600; color: var(--accent); }
+.depth-1 > .node-row.active { color: #fff; }
+
+.node-children { display: none; padding-left: 14px; }
+.node-children.open { display: block; }
+
+/* ═══════════════════════════════════════
+   MAIN
+═══════════════════════════════════════ */
+#main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* breadcrumb */
+#breadcrumb {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 42px;
+  transition: border-color var(--transition);
+}
+.bc-item { cursor: pointer; }
+.bc-item:hover { color: var(--accent); }
+.bc-sep { opacity: .4; }
+.bc-current { color: var(--text); font-weight: 500; }
+
+/* content */
+#content {
+  flex: 1; overflow-y: auto; padding: 24px 24px 40px;
+}
+#content::-webkit-scrollbar { width: 6px; }
+#content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── WELCOME ── */
+#welcome {
+  text-align: center; padding-top: 70px; color: var(--text2);
+}
+#welcome .emoji { font-size: 52px; }
+#welcome p { font-size: 14px; margin-top: 12px; }
+
+/* ── NODE INFO ── */
+#node-info { max-width: 760px; display: none; }
+
+#node-info h2 {
+  font-size: 22px; font-weight: 700;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+}
+
+.info-meta {
+  display: flex; gap: 8px; margin-bottom: 20px;
+  flex-wrap: wrap; align-items: center;
+}
+.info-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 4px;
+  background: var(--tag-bg); color: var(--text2);
+  border: 1px solid var(--border);
+}
+
+/* role tag colors */
+.info-tag.role-novice          { border-color: var(--role-novice);          color: var(--role-novice); }
+.info-tag.role-skilled        { border-color: var(--role-skilled);        color: var(--role-skilled); }
+.info-tag.role-user { border-color: var(--role-user); color: var(--role-user); }
+.info-tag.role-pro     { border-color: var(--role-pro);     color: var(--role-pro); }
+.info-tag.ref { color: #a78bfa; border-color: #a78bfa; }
+
+/* ── CHILDREN GRID ── */
+.section-title {
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: .6px; color: var(--text2);
+  margin: 20px 0 10px; font-weight: 600;
+}
+
+.children-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.child-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  cursor: pointer;
+  display: flex; align-items: flex-start; gap: 9px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.child-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* role left border */
+.child-card.role-novice          { border-left: 3px solid var(--role-novice); }
+.child-card.role-skilled        { border-left: 3px solid var(--role-skilled); }
+.child-card.role-user { border-left: 3px solid var(--role-user); }
+.child-card.role-pro     { border-left: 3px solid var(--role-pro); }
+
+.child-card-icon { font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+.child-card-body { flex: 1; min-width: 0; }
+.child-card-label { font-size: 13px; font-weight: 500; line-height: 1.35; }
+.child-card-type  { font-size: 10px; color: var(--text2); margin-top: 2px; text-transform: uppercase; letter-spacing: .4px; }
+
+/* ── CARDS PLACEHOLDER ── */
+.cards-empty {
+  margin-top: 20px; padding: 18px 20px;
+  border: 1px dashed var(--border); border-radius: var(--radius);
+  color: var(--text2); font-size: 13px; text-align: center;
+  transition: border-color var(--transition);
+}
+
+/* ── MOBILE DRAWER ── */
+#sidebar-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.45); z-index: 49;
+}
+#sidebar-backdrop.open { display: block; }
+
+@media (max-width: 900px) {
+  #sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    z-index: 50; width: 280px; min-width: 280px;
+    transform: translateX(-100%);
+    transition: transform .25s ease, background var(--transition), border-color var(--transition);
+    border-right: 1px solid var(--border);
+    box-shadow: 4px 0 24px rgba(0,0,0,.35);
+  }
+  #sidebar.drawer-open { transform: translateX(0); }
+  #sidebar.collapsed { transform: translateX(-100%); }
+}
+
+@media (max-width: 600px) {
+  pre, code { font-size: 13px !important; }
+  table { font-size: 13px !important; }
+}
+
+/* ── CARD TILES ── */
+.card-tile {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 14px 11px 18px;
+  cursor: pointer;
+  display: flex; align-items: flex-start; gap: 10px;
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.card-tile::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--tile-role-color, #666);
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+.card-tile:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card-tile.novice  { --tile-role-color: var(--role-novice); }
+.card-tile.skilled { --tile-role-color: var(--role-skilled); }
+.card-tile.user    { --tile-role-color: var(--role-user); }
+.card-tile.pro     { --tile-role-color: var(--role-pro); }
+
+.card-tile-body { flex: 1; min-width: 0; }
+.card-tile-title { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.card-tile-role {
+  display: inline-block; font-size: 10px;
+  padding: 1px 7px; border-radius: 10px;
+  margin-top: 4px; font-weight: 500; letter-spacing: .3px;
+}
+.card-tile.novice  .card-tile-role { background: rgba(34,197,94,.15);  color: var(--role-novice); }
+.card-tile.skilled .card-tile-role { background: rgba(234,179,8,.15);  color: var(--role-skilled); }
+.card-tile.user    .card-tile-role { background: rgba(56,189,248,.15); color: var(--role-user); }
+.card-tile.pro     .card-tile-role { background: rgba(239,68,68,.15);  color: var(--role-pro); }
+
+.card-tile-star {
+  opacity: 0; background: none; border: none; cursor: pointer;
+  font-size: 16px; padding: 0 2px; color: var(--text2);
+  transition: opacity .15s, color .15s; flex-shrink: 0;
+}
+.card-tile:hover .card-tile-star { opacity: 1; }
+.card-tile-star.active { opacity: 1; color: #f59e0b; }
+
+/* ── POPUP ── */
+.popup-wrap {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 100; align-items: center; justify-content: center; padding: 16px;
+}
+.popup-wrap.open { display: flex; }
+.popup {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 14px; width: 100%;
+  max-width: 480px; max-height: 88vh;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0,0,0,.45);
+  transform: scale(.95) translateY(8px); opacity: 0;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.popup-wrap.open .popup { transform: scale(1) translateY(0); opacity: 1; }
+
+.popup-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.popup-role-badge {
+  font-size: 10px; padding: 2px 8px; border-radius: 10px;
+  font-weight: 600; letter-spacing: .3px; flex-shrink: 0;
+}
+.popup-title { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.3; min-width: 0; }
+.popup-star {
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; padding: 2px 4px; color: var(--text2);
+  transition: color .15s; flex-shrink: 0;
+}
+.popup-star.active { color: #f59e0b; }
+.popup-close {
+  background: none; border: 1px solid rgba(255,60,60,.35);
+  border-radius: 6px; cursor: pointer; font-size: 14px;
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  color: #ff3c3c; flex-shrink: 0; transition: background .15s;
+}
+.popup-close:hover { background: rgba(255,60,60,.12); }
+
+.popup-body {
+  flex: 1; overflow-y: auto; padding: 16px; line-height: 1.65;
+}
+.popup-body::-webkit-scrollbar { width: 4px; }
+.popup-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+.popup-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.popup-nav-btn {
+  background: none; border: 1px solid var(--border);
+  border-radius: 6px; cursor: pointer; font-size: 14px;
+  padding: 4px 10px; color: var(--text2);
+  transition: background .15s, border-color .15s;
+}
+.popup-nav-btn:hover:not(:disabled) { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+.popup-nav-btn:disabled { opacity: .3; cursor: default; }
+.popup-nav-counter { font-size: 12px; color: var(--text2); }
+
+@media (max-width: 540px) {
+  .popup-wrap { align-items: flex-end; padding: 0; }
+  .popup { max-width: 100%; border-radius: 18px 18px 0 0; }
+}
+
+/* ── ROLE LEGEND ── */
+#role-legend {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  padding: 10px 20px 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px; color: var(--text2);
+  flex-shrink: 0;
+  transition: border-color var(--transition);
+}
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.legend-dot  { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <button id="btn-menu" title="Меню">☰</button>
+  <div id="header-title">🗂 <span>Тицяло</span></div>
+  <div id="header-stats">
+    <span><b id="stat-ecosystems">3</b> екосистеми</span>
+    <span><b id="stat-nodes">—</b> вузли</span>
+  </div>
+  <button id="btn-theme" title="Тема">🌙</button>
+</div>
+
+<!-- BODY -->
+<div id="body">
+
+  <!-- SIDEBAR BACKDROP (mobile) -->
+  <div id="sidebar-backdrop"></div>
+
+  <!-- SIDEBAR -->
+  <div id="sidebar">
+    <div id="tree-scroll"></div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+    <div id="breadcrumb"><span style="color:var(--text2)">← Оберіть вузол у бічній панелі</span></div>
+    <div id="content">
+      <div id="welcome">
+        <div class="emoji">🗂</div>
+        <p>Оберіть екосистему або вузол у лівій панелі</p>
+      </div>
+      <div id="node-info"></div>
+    </div>
+
+    <!-- ROLE LEGEND -->
+    <div id="role-legend">
+      <span style="color:var(--text2);font-weight:600;">Ролі:</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--role-novice)"></span>Novice</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--role-skilled)"></span>Skilled</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--role-user)"></span>User</span>
+      <span class="legend-item"><span class="legend-dot" style="background:var(--role-pro)"></span>Pro</span>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup-wrap" id="popup-wrap">
+  <div class="popup" id="popup">
+    <div class="popup-header">
+      <span class="popup-role-badge" id="popup-role-badge"></span>
+      <div class="popup-title" id="popup-title"></div>
+      <button class="popup-star" id="popup-star" title="Вибране">☆</button>
+      <button class="popup-close" id="popup-close" title="Закрити">✕</button>
+    </div>
+    <div class="popup-body" id="popup-body"></div>
+    <div class="popup-nav">
+      <button class="popup-nav-btn" id="popup-prev">← Назад</button>
+      <span class="popup-nav-counter" id="popup-counter"></span>
+      <button class="popup-nav-btn" id="popup-next">Далі →</button>
+    </div>
+  </div>
+</div>
+
+<script src="data/windows/gmail.js"></script>
+<script src="data/tree.js"></script>
+<script>
+'use strict';
+
+/* ── CONSTANTS ── */
+const TYPE_ICON = { ecosystem:'🌐', section:'📂', tool:'🔧', cluster:'🎯', program:'📌', function:'⚡' };
+const TYPE_UA   = { ecosystem:'Екосистема', section:'Розділ', tool:'Інструмент', cluster:'Кластер', program:'Програма', function:'Функція' };
+const ROLE_UA   = { novice:'Novice', skilled:'Skilled', user:'User', pro:'Pro' };
+
+/* ── THEME ── */
+const html    = document.documentElement;
+const btnTheme = document.getElementById('btn-theme');
+const saved   = localStorage.getItem('tycyalo-theme');
+const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+let dark = saved ? saved === 'dark' : sysDark;
+
+function applyTheme() {
+  html.dataset.theme = dark ? 'dark' : 'light';
+  btnTheme.textContent = dark ? '☀️' : '🌙';
+  btnTheme.title = dark ? 'Світла тема' : 'Темна тема';
+}
+applyTheme();
+
+btnTheme.addEventListener('click', () => {
+  dark = !dark;
+  localStorage.setItem('tycyalo-theme', dark ? 'dark' : 'light');
+  applyTheme();
+});
+
+/* ── SIDEBAR TOGGLE ── */
+const sidebar  = document.getElementById('sidebar');
+const backdrop = document.getElementById('sidebar-backdrop');
+const isMobile = () => window.innerWidth <= 900;
+
+function openDrawer()  { sidebar.classList.add('drawer-open');    backdrop.classList.add('open'); }
+function closeDrawer() { sidebar.classList.remove('drawer-open'); backdrop.classList.remove('open'); }
+
+document.getElementById('btn-menu').addEventListener('click', () => {
+  if (isMobile()) { sidebar.classList.contains('drawer-open') ? closeDrawer() : openDrawer(); }
+  else { sidebar.classList.toggle('collapsed'); }
+});
+backdrop.addEventListener('click', closeDrawer);
+
+/* touch swipe-right to open, swipe-left to close */
+let _tx0 = 0;
+document.addEventListener('touchstart', e => { _tx0 = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - _tx0;
+  if (!isMobile()) return;
+  if (dx > 60 && _tx0 < 30) openDrawer();
+  if (dx < -60 && sidebar.classList.contains('drawer-open')) closeDrawer();
+}, { passive: true });
+
+window.addEventListener('resize', () => { if (!isMobile()) closeDrawer(); });
+
+/* ── NODE INDEX (id → node) ── */
+const nodeMap = {};
+let totalNodes = 0;
+function indexNodes(nodes) {
+  for (const n of nodes) {
+    nodeMap[n.id] = n;
+    totalNodes++;
+    if (n.children) indexNodes(n.children);
+  }
+}
+indexNodes(TREE);
+document.getElementById('stat-nodes').textContent = totalNodes;
+
+/* ── BUILD TREE ── */
+let activeRow = null;
+const treeScroll = document.getElementById('tree-scroll');
+
+function buildTree(nodes, depth = 0) {
+  const ul = document.createElement('ul');
+  ul.className = 'tree-ul';
+
+  for (const node of nodes) {
+    const li = document.createElement('li');
+    li.className = `depth-${depth}`;
+
+    const hasKids = !!(node.children && node.children.length);
+    const openDefault = depth < 1;
+
+    /* row */
+    const row = document.createElement('div');
+    row.className = 'node-row';
+    row.dataset.id = node.id;
+
+    /* toggle arrow */
+    const toggle = document.createElement('span');
+    toggle.className = 'node-toggle' + (hasKids ? '' : ' leaf');
+    toggle.innerHTML = '▶';
+    if (openDefault && hasKids) toggle.classList.add('open');
+
+    /* icon */
+    const icon = document.createElement('span');
+    icon.className = 'node-icon';
+    icon.textContent = node.icon || TYPE_ICON[node.type] || '';
+
+    /* label */
+    const label = document.createElement('span');
+    label.className = 'node-label';
+    label.textContent = node.label;
+
+    row.append(toggle, icon, label);
+
+    /* role dot */
+    if (node.role) {
+      const dot = document.createElement('span');
+      dot.className = `role-dot ${node.role}`;
+      row.appendChild(dot);
+    }
+
+    /* type badge for cluster / function */
+    if (node.type === 'cluster' || node.type === 'function') {
+      const badge = document.createElement('span');
+      badge.className = 'node-type-badge';
+      badge.textContent = TYPE_UA[node.type];
+      row.appendChild(badge);
+    }
+
+    li.appendChild(row);
+
+    /* children */
+    let kidsEl = null;
+    if (hasKids) {
+      kidsEl = document.createElement('div');
+      kidsEl.className = 'node-children' + (openDefault ? ' open' : '');
+      kidsEl.appendChild(buildTree(node.children, depth + 1));
+      li.appendChild(kidsEl);
+    }
+
+    /* click */
+    row.addEventListener('click', e => {
+      e.stopPropagation();
+      if (hasKids) { kidsEl.classList.toggle('open'); toggle.classList.toggle('open'); }
+      if (activeRow) activeRow.classList.remove('active');
+      row.classList.add('active');
+      activeRow = row;
+      showNode(node);
+    });
+
+    ul.appendChild(li);
+  }
+  return ul;
+}
+
+treeScroll.appendChild(buildTree(TREE, 0));
+
+/* ── BREADCRUMB ── */
+function findPath(nodes, id, path = []) {
+  for (const n of nodes) {
+    const p = [...path, n];
+    if (n.id === id) return p;
+    if (n.children) { const f = findPath(n.children, id, p); if (f) return f; }
+  }
+  return null;
+}
+
+function showBreadcrumb(node) {
+  const bc = document.getElementById('breadcrumb');
+  const path = findPath(TREE, node.id) || [node];
+  bc.innerHTML = '';
+  path.forEach((n, i) => {
+    if (i) { const sep = document.createElement('span'); sep.className='bc-sep'; sep.textContent=' › '; bc.appendChild(sep); }
+    const sp = document.createElement('span');
+    if (i === path.length - 1) { sp.className = 'bc-current'; sp.textContent = n.label; }
+    else {
+      sp.className = 'bc-item';
+      sp.textContent = n.label;
+      sp.addEventListener('click', () => {
+        const tr = treeScroll.querySelector(`[data-id="${n.id}"]`);
+        if (tr) { tr.scrollIntoView({ behavior:'smooth', block:'nearest' }); tr.click(); }
+      });
+    }
+    bc.appendChild(sp);
+  });
+}
+
+/* ── SHOW NODE ── */
+function showNode(node) {
+  showBreadcrumb(node);
+  document.getElementById('welcome').style.display = 'none';
+
+  const info = document.getElementById('node-info');
+  info.style.display = 'block';
+  info.innerHTML = '';
+
+  /* title */
+  const h2 = document.createElement('h2');
+  h2.textContent = (node.icon || TYPE_ICON[node.type] || '') + ' ' + node.label;
+  info.appendChild(h2);
+
+  /* meta tags */
+  const meta = document.createElement('div');
+  meta.className = 'info-meta';
+  meta.innerHTML = `<span class="info-tag">${TYPE_UA[node.type] || node.type}</span>`;
+  if (node.role) meta.innerHTML += `<span class="info-tag role-${node.role}">${ROLE_UA[node.role] || node.role}</span>`;
+  if (node.ref)  meta.innerHTML += `<span class="info-tag ref">↗ ref: ${node.ref}</span>`;
+  info.appendChild(meta);
+
+  /* children grid */
+  if (node.children && node.children.length) {
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.textContent = `${TYPE_UA[node.type] || ''} → ${node.children.length} вузлів`;
+    info.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'children-grid';
+
+    for (const child of node.children) {
+      const card = document.createElement('div');
+      card.className = `child-card${child.role ? ' role-'+child.role : ''}`;
+      card.innerHTML = `
+        <div class="child-card-icon">${child.icon || TYPE_ICON[child.type] || ''}</div>
+        <div class="child-card-body">
+          <div class="child-card-label">${child.label}</div>
+          <div class="child-card-type">${TYPE_UA[child.type] || child.type}</div>
+        </div>`;
+      card.addEventListener('click', () => {
+        const tr = treeScroll.querySelector(`[data-id="${child.id}"]`);
+        if (tr) { tr.scrollIntoView({ behavior:'smooth', block:'nearest' }); tr.click(); }
+      });
+      grid.appendChild(card);
+    }
+    info.appendChild(grid);
+  }
+
+  /* cards */
+  if (!node.children || !node.children.length) {
+    const cards = (window.CARDS && window.CARDS[node.id]) || [];
+    if (cards.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'children-grid';
+      wrap.style.marginTop = '4px';
+      cards.forEach(([cid, title, chtml, role], idx) => {
+        const tile = document.createElement('div');
+        tile.className = `card-tile${role ? ' '+role : ''}`;
+        const favs = getFavs();
+        const isFav = favs.includes(cid);
+        tile.innerHTML = `
+          <div class="card-tile-body">
+            <div class="card-tile-title">${title}</div>
+            ${role ? `<span class="card-tile-role">${ROLE_UA[role]||role}</span>` : ''}
+          </div>
+          <button class="card-tile-star${isFav?' active':''}" data-cid="${cid}" title="Вибране">${isFav?'★':'☆'}</button>`;
+        tile.querySelector('.card-tile-star').addEventListener('click', e => {
+          e.stopPropagation();
+          toggleFav(cid, e.currentTarget);
+        });
+        tile.addEventListener('click', () => openPopup(cards, idx));
+        wrap.appendChild(tile);
+      });
+      info.appendChild(wrap);
+    } else {
+      const ph = document.createElement('div');
+      ph.className = 'cards-empty';
+      ph.textContent = '⚠ Картки ще не додані';
+      info.appendChild(ph);
+    }
+  }
+}
+
+/* ── FAVORITES ── */
+function getFavs() { return JSON.parse(localStorage.getItem('tycyalo-favs') || '[]'); }
+function saveFavs(a) { localStorage.setItem('tycyalo-favs', JSON.stringify(a)); }
+function toggleFav(cid, btn) {
+  const favs = getFavs();
+  const i = favs.indexOf(cid);
+  if (i < 0) { favs.push(cid); btn.textContent = '★'; btn.classList.add('active'); }
+  else { favs.splice(i, 1); btn.textContent = '☆'; btn.classList.remove('active'); }
+  saveFavs(favs);
+  const ps = document.getElementById('popup-star');
+  if (ps.dataset.cid === cid) { ps.textContent = i < 0 ? '★' : '☆'; ps.classList.toggle('active', i < 0); }
+}
+
+/* ── POPUP ── */
+let _popCards = [], _popIdx = 0;
+const popWrap  = document.getElementById('popup-wrap');
+const popClose = document.getElementById('popup-close');
+const popStar  = document.getElementById('popup-star');
+const popPrev  = document.getElementById('popup-prev');
+const popNext  = document.getElementById('popup-next');
+
+const ROLE_BG = { novice:'rgba(34,197,94,.15)', skilled:'rgba(234,179,8,.15)', user:'rgba(56,189,248,.15)', pro:'rgba(239,68,68,.15)' };
+const ROLE_CLR = { novice:'var(--role-novice)', skilled:'var(--role-skilled)', user:'var(--role-user)', pro:'var(--role-pro)' };
+
+function openPopup(cards, idx) {
+  _popCards = cards; _popIdx = idx;
+  renderPopup();
+  popWrap.classList.add('open');
+}
+
+function renderPopup() {
+  const [cid, title, html, role] = _popCards[_popIdx];
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-body').innerHTML = html;
+  const badge = document.getElementById('popup-role-badge');
+  badge.textContent = ROLE_UA[role] || role || '';
+  badge.style.background = ROLE_BG[role] || '';
+  badge.style.color = ROLE_CLR[role] || 'var(--text2)';
+  const isFav = getFavs().includes(cid);
+  popStar.textContent = isFav ? '★' : '☆';
+  popStar.classList.toggle('active', isFav);
+  popStar.dataset.cid = cid;
+  document.getElementById('popup-counter').textContent = `${_popIdx+1} / ${_popCards.length}`;
+  popPrev.disabled = _popIdx === 0;
+  popNext.disabled = _popIdx === _popCards.length - 1;
+}
+
+function closePopup() { popWrap.classList.remove('open'); }
+
+popClose.addEventListener('click', closePopup);
+popWrap.addEventListener('click', e => { if (e.target === popWrap) closePopup(); });
+popStar.addEventListener('click', () => toggleFav(popStar.dataset.cid, popStar));
+popPrev.addEventListener('click', () => { if (_popIdx > 0) { _popIdx--; renderPopup(); } });
+popNext.addEventListener('click', () => { if (_popIdx < _popCards.length-1) { _popIdx++; renderPopup(); } });
+document.addEventListener('keydown', e => {
+  if (!popWrap.classList.contains('open')) return;
+  if (e.key === 'Escape') closePopup();
+  if (e.key === 'ArrowLeft'  && _popIdx > 0)                   { _popIdx--; renderPopup(); }
+  if (e.key === 'ArrowRight' && _popIdx < _popCards.length-1)  { _popIdx++; renderPopup(); }
+});
+</script>
+</body>
+</html>
