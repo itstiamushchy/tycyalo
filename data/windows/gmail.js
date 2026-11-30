@@ -365,6 +365,127 @@ CARDS['gmail-gas'] = [
 <div class="card-note">⚠️ Перед запуском <code>saveAttachmentsToDrive</code> — переконайся що папка «Рахунки з пошти» існує на Google Диску, інакше скрипт впаде з помилкою <code>StopIteration</code>. Скрипт <code>deleteOldEmails</code> обробляє лише 100 ланцюжків за раз — для видалення тисяч листів запусти кілька разів або додай зовнішній цикл з лічильником.</div>`,
    'user'],
 
+  ['gg-05', 'GAS: написання і відправка листів',
+   `<p class="card-lead">Методи для надсилання листів, створення чернеток і відповідей прямо зі скрипта. Підходить для авторозсилок, сповіщень і персоналізованих повідомлень.</p>
+<table class="card-table">
+<tr><th>Команда</th><th>Результат</th></tr>
+<tr><td><code>GmailApp.sendEmail('кому', 'Тема', 'Текст')</code></td><td>Звичайний текстовий лист</td></tr>
+<tr><td><code>sendEmail(..., {htmlBody: '&lt;b&gt;HTML&lt;/b&gt;'})</code></td><td>Лист з HTML-розміткою</td></tr>
+<tr><td><code>sendEmail(..., {attachments: [файл]})</code></td><td>Лист з вкладенням</td></tr>
+<tr><td><code>GmailApp.createDraft('кому', 'Тема', 'Текст')</code></td><td>Створити чернетку (не відправляти)</td></tr>
+<tr><td><code>message.reply('Текст')</code></td><td>Відповісти відправнику конкретного листа</td></tr>
+<tr><td><code>message.replyAll('Текст')</code></td><td>Відповісти всім учасникам</td></tr>
+<tr><td><code>message.forward('інший@gmail.com')</code></td><td>Переслати лист на іншу адресу</td></tr>
+</table>
+<div class="card-note">⚠️ Ліміт надсилань: 100 листів/добу (безкоштовний акаунт), 1500 (Google Workspace). <code>sendEmail</code> з <code>htmlBody</code>: третій аргумент (plain text) обов'язковий навіть якщо порожній — передай <code>''</code>. Вкладення — масив об'єктів Blob; отримати через <code>message.getAttachments()</code> або <code>DriveApp.getFileById(id).getBlob()</code>. Приклад: <code>GmailApp.sendEmail('boss@co.ua', 'Звіт', '', {htmlBody: '&lt;b&gt;Готово&lt;/b&gt;'})</code>.</div>`,
+   'skilled'],
+
+  ['gg-06', 'GAS: читання даних із листа',
+   `<p class="card-lead">Методи для отримання метаданих і контенту листа: тема, відправник, дата, текст, вкладення. Використовуються у скриптах обробки пошти.</p>
+<table class="card-table">
+<tr><th>Команда</th><th>Результат</th></tr>
+<tr><td><code>message.getSubject()</code></td><td>Тема листа (рядок)</td></tr>
+<tr><td><code>message.getFrom()</code></td><td>Адреса і ім'я відправника</td></tr>
+<tr><td><code>message.getTo()</code></td><td>Адреса отримувача</td></tr>
+<tr><td><code>message.getDate()</code></td><td>Дата і час отримання (об'єкт Date)</td></tr>
+<tr><td><code>message.getPlainBody()</code></td><td>Чистий текст без HTML-тегів</td></tr>
+<tr><td><code>message.getBody()</code></td><td>Повний HTML-код листа</td></tr>
+<tr><td><code>message.getAttachments()</code></td><td>Масив вкладень (Blob[])</td></tr>
+<tr><td><code>message.isUnread()</code></td><td>true якщо непрочитаний</td></tr>
+<tr><td><code>message.getId()</code></td><td>Унікальний ID листа (для Gmail API)</td></tr>
+</table>
+<div class="card-note">⚠️ <code>GmailApp.search()</code> повертає Thread, а не Message. Щоб дістатися листів: <code>var msgs = thread.getMessages()</code> — масив; <code>msgs[0]</code> — перший лист, <code>msgs[msgs.length-1]</code> — останній. <code>getBody()</code> містить HTML — для аналізу тексту краще <code>getPlainBody()</code>. Приклад: <code>if (msg.getFrom().includes('bank.ua') &amp;&amp; msg.isUnread()) { ... }</code>.</div>`,
+   'skilled'],
+
+  ['gg-07', 'GAS: керування мітками',
+   `<p class="card-lead">Програмне створення, присвоєння і видалення міток у Gmail через GAS. Дозволяє автоматично сортувати листи по папках-мітках.</p>
+<table class="card-table">
+<tr><th>Команда</th><th>Результат</th></tr>
+<tr><td><code>GmailApp.getUserLabelByName('Назва')</code></td><td>Знайти існуючу мітку за назвою</td></tr>
+<tr><td><code>GmailApp.createLabel('Нова мітка')</code></td><td>Створити нову мітку</td></tr>
+<tr><td><code>thread.addLabel(label)</code></td><td>Присвоїти мітку ланцюжку</td></tr>
+<tr><td><code>thread.removeLabel(label)</code></td><td>Зняти мітку з ланцюжка</td></tr>
+<tr><td><code>label.deleteLabel()</code></td><td>Видалити мітку (листи залишаються)</td></tr>
+<tr><td><code>GmailApp.getUserLabels()</code></td><td>Отримати всі мітки акаунту</td></tr>
+</table>
+<div class="card-note">⚠️ <code>getUserLabelByName()</code> повертає <code>null</code> якщо мітка не існує — перевіряй перед використанням: <code>var label = GmailApp.getUserLabelByName('Назва') || GmailApp.createLabel('Назва')</code>. Мітка з вкладеністю: <code>'Батьківська/Дочірня'</code> (через слеш). <code>deleteLabel()</code> видаляє лише мітку, але не листи — вони залишаються у «Вся пошта».</div>`,
+   'user'],
+
+  ['gg-08', 'GAS: скрипт — видалення за міткою через 7 днів',
+   `<p class="card-lead">Автоматичне очищення листів з міткою «Видалити через тиждень». Зручно для розсилок і кодів підтвердження — помітив → через 7 днів зникне само.</p>
+<table class="card-table">
+<tr><th>Параметр</th><th>Значення</th></tr>
+<tr><td>Мітка</td><td><code>Видалити через тиждень</code></td></tr>
+<tr><td>Умова</td><td>Старіші за 7 днів</td></tr>
+<tr><td>Дія</td><td>moveToTrash()</td></tr>
+<tr><td>Рекомендований тригер</td><td>Щодня, наприклад о 03:00</td></tr>
+</table>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:8px;border-radius:6px;overflow:auto;font-size:0.82em;margin:8px 0">function autoCleanTempLabel() {
+  var threads = GmailApp.search(
+    'label:"Видалити через тиждень" older_than:7d');
+  for (var i = 0; i &lt; threads.length; i++) {
+    threads[i].moveToTrash();
+  }
+  Logger.log('Видалено: ' + threads.length);
+}</pre>
+<div class="card-note">⚠️ Мітку <code>Видалити через тиждень</code> потрібно створити вручну в Gmail і присвоювати листам самостійно — скрипт лише чистить. Лист іде в Кошик, а не видаляється одразу — через 30 днів Gmail видалить автоматично. Для негайного видалення потрібен <code>Gmail.Users.Threads.remove('me', thread.getId())</code> + Gmail API.</div>`,
+   'user'],
+
+  ['gg-09', 'GAS: скрипт — масова персоналізована розсилка',
+   `<p class="card-lead">Відправка окремого листа кожному отримувачу зі списку з підстановкою імені. Замінює ручне копіювання без зовнішніх сервісів.</p>
+<table class="card-table">
+<tr><th>Параметр</th><th>Значення</th></tr>
+<tr><td>Дані</td><td>Масив об'єктів <code>{email, name}</code> у скрипті або Google Sheets</td></tr>
+<tr><td>Метод</td><td><code>GmailApp.sendEmail(email, subject, body)</code></td></tr>
+<tr><td>Ліміт</td><td>100 листів/добу (безкоштовно)</td></tr>
+</table>
+<pre style="background:#1e1e2e;color:#cdd6f4;padding:8px;border-radius:6px;overflow:auto;font-size:0.82em;margin:8px 0">function sendBulkEmails() {
+  var recipients = [
+    {email: 'ivan@example.com', name: 'Іване'},
+    {email: 'olena@example.com', name: 'Олено'}
+  ];
+  recipients.forEach(function(p) {
+    var body = 'Вітаю, ' + p.name +
+      '!\n\nНагадую про зустріч завтра о 10:00.';
+    GmailApp.sendEmail(p.email, 'Нагадування', body);
+  });
+}</pre>
+<div class="card-note">⚠️ При перевищенні ліміту 100 листів/добу скрипт впаде з помилкою — додай перевірку залишку через <code>MailApp.getRemainingDailyQuota()</code>. Дані отримувачів краще тягнути з Google Sheets через <code>SpreadsheetApp</code> — зручніше редагувати без змін коду. Не використовуй для спаму — Google може заблокувати акаунт.</div>`,
+   'pro'],
+
+  ['gg-10', 'GAS: тригери — автозапуск за розкладом',
+   `<p class="card-lead">Налаштування автоматичного запуску скрипта без ручного втручання — щогодини, щодня або за подією. Скрипт виконується на серверах Google навіть коли комп'ютер вимкнений.</p>
+<table class="card-table">
+<tr><th>Крок</th><th>Дія</th></tr>
+<tr><td>1</td><td>Редактор скриптів → іконка ⏱ <strong>«Тригери»</strong> на лівій панелі</td></tr>
+<tr><td>2</td><td>Натисни <strong>+ Додати тригер</strong> (праворуч знизу)</td></tr>
+<tr><td>3</td><td>Вибери функцію → «За часом» → інтервал → час доби</td></tr>
+<tr><td>4</td><td>Натисни <strong>Зберегти</strong></td></tr>
+</table>
+<table class="card-table" style="margin-top:8px">
+<tr><th>Тип тригера</th><th>Коли спрацьовує</th></tr>
+<tr><td>Щохвилини / щогодини</td><td>Кожну N хвилин/годин</td></tr>
+<tr><td>Щодня</td><td>У вказаний часовий діапазон (напр. 03:00–04:00)</td></tr>
+<tr><td>Щотижня</td><td>У вказаний день тижня</td></tr>
+<tr><td>При відкритті/редагуванні</td><td>Для Sheets-скриптів</td></tr>
+</table>
+<div class="card-note">⚠️ Максимум 20 активних тригерів на проєкт. Тригер запускає скрипт незалежно від стану браузера і комп'ютера. Якщо скрипт впаде з помилкою — Google надішле сповіщення на пошту (можна налаштувати або вимкнути у параметрах тригера). Для масового видалення рекомендується запуск вночі (03:00–04:00) щоб не заважати роботі.</div>`,
+   'skilled'],
+
+  ['gg-11', 'GAS: обмеження і квоти Google',
+   `<p class="card-lead">Жорсткі ліміти Google Apps Script для безкоштовних і корпоративних акаунтів. Порушення лімітів — помилка або тимчасове блокування скрипта.</p>
+<table class="card-table">
+<tr><th>Параметр</th><th>Безкоштовно</th><th>Workspace</th></tr>
+<tr><td>Час виконання скрипта</td><td colspan="2"><strong>6 хвилин</strong> (однаково)</td></tr>
+<tr><td>Листів/добу (sendEmail)</td><td><strong>100</strong></td><td><strong>1 500</strong></td></tr>
+<tr><td>Викликів UrlFetch/добу</td><td colspan="2">20 000</td></tr>
+<tr><td>Тригерів на проєкт</td><td colspan="2">До 20 активних</td></tr>
+<tr><td>Пам'ять PropertiesService</td><td colspan="2">9 KB на властивість, 500 KB всього</td></tr>
+<tr><td>Безповоротне видалення</td><td colspan="2">Gmail API + <code>Gmail.Users.Threads.remove()</code></td></tr>
+</table>
+<div class="card-note">⚠️ При перевищенні часу (6 хв) скрипт зупиняється з <code>Exceeded maximum execution time</code> — обробляй порціями по 50–100 і зберігай позицію в <code>PropertiesService.getScriptProperties()</code>. Перевір залишок квоти листів: <code>MailApp.getRemainingDailyQuota()</code>. Безповоротне видалення без Кошика: Сервіси → <strong>Gmail API</strong> → <code>Gmail.Users.Threads.remove('me', thread.getId())</code>.</div>`,
+   'pro'],
+
   ['gg-04', 'Google Apps Script: тригери та обмеження',
    `<p class="card-lead">Автозапуск скриптів за розкладом без ручного запуску. Плюс жорсткі ліміти Google, які потрібно враховувати при проєктуванні автоматизації.</p>
 <table class="card-table">
