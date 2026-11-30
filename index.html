@@ -416,16 +416,17 @@ ul.tree-ul { list-style: none; padding: 0; }
 .card-table th {
   text-align: left; padding: 7px 10px;
   border-bottom: 2px solid var(--accent);
-  font-weight: 700; color: #f1f5f9;
-  font-size: 0.88em; letter-spacing: 0.05em;
+  font-weight: 700; color: var(--text);
+  font-size: 0.95em; letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.card-table td { padding: 5px 10px; vertical-align: top; color: #e2e8f0; }
-.card-table tr:hover td { background: rgba(255,255,255,.05); }
+.card-table td { padding: 5px 10px; vertical-align: top; color: var(--text); font-size: 0.95em; }
+.card-table tr:hover td { background: rgba(128,128,128,.07); }
 .card-table code {
-  font-size: 0.93em; font-weight: 600;
-  background: rgba(190,242,100,.13);
-  color: #bef264; padding: 2px 7px; border-radius: 4px;
+  font-size: 0.95em; font-weight: 700;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text); padding: 2px 7px; border-radius: 4px;
 }
 .card-note {
   margin: 10px 0 0; font-size: 0.83em; line-height: 1.55;
