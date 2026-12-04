@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-sysinfo'] = [
+window.CARDS['win-sysinfo'] = [
 
   ['si-01', 'Відомості про систему — огляд', `
 <p class="card-lead">msinfo32 — повна інформація про апаратне та програмне забезпечення комп'ютера в одному вікні. Корисний при зверненні до техпідтримки, покупці ПЗ або перевірці конфігурації.</p>

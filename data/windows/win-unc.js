@@ -21,7 +21,7 @@ window.CARDS['win-unc'] = [
      <tr><th>Команда</th><th>Дія</th></tr>
      <tr><td>net use</td><td>Показати активні мережеві підключення</td></tr>
      <tr><td>net use Z: \\\\server\\share</td><td>Підключити диск Z:</td></tr>
-     <tr><td>net use Z: \\\\server\\share /user:domain\user Pass /persistent:yes</td><td>З обліковими даними, постійне</td></tr>
+     <tr><td>net use Z: \\\\server\\share /user:domain\\user Pass /persistent:yes</td><td>З обліковими даними, постійне</td></tr>
      <tr><td>net use Z: /delete</td><td>Відключити диск Z:</td></tr>
      <tr><td>net use * /delete</td><td>Відключити всі мережеві диски</td></tr>
      <tr><td>net share</td><td>Показати ресурси цього ПК</td></tr>

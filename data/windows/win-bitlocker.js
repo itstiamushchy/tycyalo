@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-bitlocker'] = [
+window.CARDS['win-bitlocker'] = [
 
   ['bl-01', 'BitLocker — шифрування диска', `
 <p class="card-lead">BitLocker шифрує весь диск — якщо ноутбук вкрадуть, дані прочитати без пароля/PIN неможливо. Увімкнений автоматично на новіших ПК з Microsoft-акаунтом. Доступний у Pro/Enterprise.</p>

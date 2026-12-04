@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-diskmgmt'] = [
+window.CARDS['win-diskmgmt'] = [
 
   ['dm-01', 'Керування дисками — огляд', `
 <p class="card-lead">Керування дисками (diskmgmt.msc) — графічний інструмент для роботи з фізичними та логічними дисками: розділи, форматування, зміна букв, стиснення, розширення томів.</p>

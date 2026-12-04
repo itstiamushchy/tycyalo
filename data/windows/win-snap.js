@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-snap'] = [
+window.CARDS['win-snap'] = [
 
   ['sn-01', 'Snap Layouts — швидке розміщення вікон', `
 <p class="card-lead">Snap Layouts (Windows 11) дозволяє швидко розмістити кілька вікон на екрані за шаблоном: 2 вікна поруч, 3 колонки, сітка 2×2 тощо.</p>

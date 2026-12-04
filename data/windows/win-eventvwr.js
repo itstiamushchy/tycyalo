@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-eventvwr'] = [
+window.CARDS['win-eventvwr'] = [
 
   ['ev-01', 'Перегляд подій — що це і навіщо', `
 <p class="card-lead">Event Viewer (eventvwr.msc) — системний журнал Windows. Кожна помилка, попередження, вхід у систему, збій програми, зміна налаштувань — все записується тут. Незамінний при діагностиці.</p>

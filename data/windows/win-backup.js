@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-backup'] = [
+window.CARDS['win-backup'] = [
 
   ['bk-01', 'Відновлення системи — точки відновлення', `
 <p class="card-lead">Відновлення системи (System Restore) — знімки стану ОС. Якщо щось зламалось після встановлення програми чи драйвера — можна повернутись до попереднього стану. Файли при цьому НЕ видаляються.</p>

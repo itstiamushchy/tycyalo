@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-defender'] = [
+window.CARDS['win-defender'] = [
 
   ['wd-01', 'Windows Defender — базова робота', `
 <p class="card-lead">Windows Defender (Безпека Windows) — вбудований антивірус і брандмауер. У Windows 10/11 він увімкнений за замовчуванням і достатній для більшості користувачів. Не потребує налаштувань на початку.</p>

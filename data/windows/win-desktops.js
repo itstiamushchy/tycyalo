@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-desktops'] = [
+window.CARDS['win-desktops'] = [
 
   ['vd-01', 'Віртуальні столи — основи', `
 <p class="card-lead">Віртуальні робочі столи (Virtual Desktops) дозволяють мати кілька незалежних просторів вікон. Наприклад: Стіл 1 — робота, Стіл 2 — браузер, Стіл 3 — музика.</p>

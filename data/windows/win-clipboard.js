@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-clipboard'] = [
+window.CARDS['win-clipboard'] = [
 
   ['cb-01', 'Буфер обміну — базова робота', `
 <p class="card-lead">Стандартний буфер обміну: Ctrl+C (копіювати), Ctrl+X (вирізати), Ctrl+V (вставити). Зберігає тільки останній елемент. Win+V вмикає розширений буфер з історією.</p>

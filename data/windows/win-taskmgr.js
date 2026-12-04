@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-taskmgr'] = [
+window.CARDS['win-taskmgr'] = [
 
   ['tm-01', 'Диспетчер завдань — огляд', `
 <p class="card-lead">Диспетчер завдань (Ctrl+Shift+Esc) — головний інструмент моніторингу системи. Показує запущені процеси, навантаження CPU/RAM/Disk/GPU та дозволяє примусово закрити програму.</p>

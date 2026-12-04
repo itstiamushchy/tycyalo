@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-update'] = [
+window.CARDS['win-update'] = [
 
   ['wu-01', 'Windows Update — основи', `
 <p class="card-lead">Windows Update встановлює оновлення безпеки, виправлення помилок і нові функції. Оновлення безпеки — критичні, їх пропускати не варто. Функціональні — за бажанням.</p>

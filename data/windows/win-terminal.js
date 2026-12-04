@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-terminal'] = [
+window.CARDS['win-terminal'] = [
 
   ['wt-01', 'Windows Terminal — огляд', `
 <p class="card-lead">Windows Terminal — сучасний термінал від Microsoft, що об'єднує CMD, PowerShell, WSL та інші оболонки в одному вікні з вкладками. Вбудований у Windows 11, для Windows 10 встановлюється з Store.</p>

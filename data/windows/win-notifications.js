@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-notifications'] = [
+window.CARDS['win-notifications'] = [
 
   ['nt-01', 'Центр сповіщень — базова робота', `
 <p class="card-lead">Центр сповіщень (Win+N) збирає всі системні та програмні повідомлення. Поруч — Швидкі дії (Win+A) для миттєвого доступу до часто вмикаються функцій.</p>

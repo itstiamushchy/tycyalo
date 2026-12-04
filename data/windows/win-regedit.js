@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-regedit'] = [
+window.CARDS['win-regedit'] = [
 
   ['re-01', 'Реєстр Windows — що це', `
 <p class="card-lead">Реєстр Windows (Registry) — централізована база даних конфігурації ОС і програм. Містить мільйони параметрів. Редагувати обережно — помилки можуть зробити систему незапускуваною.</p>

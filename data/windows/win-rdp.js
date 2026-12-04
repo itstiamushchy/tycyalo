@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-rdp'] = [
+window.CARDS['win-rdp'] = [
 
   ['rd-01', 'Віддалений робочий стіл — основи', `
 <p class="card-lead">RDP (Remote Desktop Protocol) дозволяє підключитись до іншого комп'ютера Windows через мережу і працювати з ним так само як сидячи за ним. Клієнт mstsc.exe — вбудований у всіх версіях Windows.</p>

@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-gpedit'] = [
+window.CARDS['win-gpedit'] = [
 
   ['gp-01', 'Редактор групової політики — огляд', `
 <p class="card-lead">gpedit.msc (Group Policy Editor) — потужний інструмент централізованого керування налаштуваннями Windows. Дозволяє змінювати сотні параметрів системи без редагування реєстру. Тільки Pro/Enterprise.</p>

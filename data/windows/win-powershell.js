@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-powershell'] = [
+window.CARDS['win-powershell'] = [
 
   ['ps-01', 'CMD — базові команди', `
 <p class="card-lead">CMD (Command Prompt) — класичний командний рядок Windows. Старіший і простіший за PowerShell. Відкрити: Win+R → cmd, або Пошук → «cmd». Для адмін-прав: ПКМ → «Запустити від адміністратора».</p>

@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-services'] = [
+window.CARDS['win-services'] = [
 
   ['sv-01', 'Служби Windows — основи', `
 <p class="card-lead">Служби (services.msc) — фонові процеси Windows і програм. Запускаються автоматично і працюють без вікна. Визначають функціональність ОС: мережа, аудіо, принтер, Windows Update, безпека.</p>

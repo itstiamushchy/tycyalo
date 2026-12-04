@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-search'] = [
+window.CARDS['win-search'] = [
 
   ['ws-01', 'Windows Search — базовий пошук', `
 <p class="card-lead">Windows Search (Win+S) — вбудована пошукова система. Знаходить програми, файли, налаштування, веб-результати без відкриття браузера.</p>

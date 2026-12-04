@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-msconfig'] = [
+window.CARDS['win-msconfig'] = [
 
   ['mc-01', 'msconfig — конфігурація системи', `
 <p class="card-lead">msconfig.exe (Конфігурація системи) — швидкий доступ до налаштувань завантаження, служб і автозапуску. Класичний інструмент для діагностики та ручного тюнінгу запуску Windows.</p>

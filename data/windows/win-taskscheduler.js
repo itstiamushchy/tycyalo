@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-taskscheduler'] = [
+window.CARDS['win-taskscheduler'] = [
 
   ['ts-01', 'Планувальник завдань — основи', `
 <p class="card-lead">Планувальник завдань (taskschd.msc) дозволяє запускати програми, скрипти або дії автоматично — за розкладом, при вході, при події або при певних умовах. Вбудований CRON для Windows.</p>

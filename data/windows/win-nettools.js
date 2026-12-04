@@ -16,7 +16,7 @@ window.CARDS['win-nettools'] = [
    <div class="card-note">⚠️ ipconfig /release та /renew перезапускають отримання IP через DHCP. При відсутності зв'язку перевіряйте послідовно: ping 127.0.0.1 → шлюз → 8.8.8.8 → google.com.</div>`,
    'user'],
 
-  ['nt-02', 'netstat — активні з'єднання і порти',
+  ['nt-02', 'netstat — активні з’єднання і порти',
    `<div class="card-lead">netstat показує всі активні TCP/UDP з'єднання і слухаючі порти. Незамінний для виявлення підозрілих з'єднань і конфліктів портів.</div>
    <table class="card-table">
      <tr><th>Команда</th><th>Результат</th></tr>

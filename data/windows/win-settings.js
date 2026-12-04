@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-settings'] = [
+window.CARDS['win-settings'] = [
 
   ['st-01', 'Параметри Windows — навігація', `
 <p class="card-lead">Параметри (Win+I) — головне місце налаштування Windows. У Windows 11 розділений на категорії зліва; більшість старих налаштувань перенесена з Панелі керування сюди.</p>

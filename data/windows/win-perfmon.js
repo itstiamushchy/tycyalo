@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-perfmon'] = [
+window.CARDS['win-perfmon'] = [
 
   ['pm-01', 'Монітор ресурсів — основи', `
 <p class="card-lead">Монітор ресурсів (resmon.exe) — розширений інструмент після Диспетчера завдань. Показує детальну картину: які файли відкриті, яка програма блокує диск, яка тримає мережеве з'єднання.</p>

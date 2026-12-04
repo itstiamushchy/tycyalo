@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-compgmt'] = [
+window.CARDS['win-compgmt'] = [
 
   ['cg-01', 'Керування комп\'ютером — огляд', `
 <p class="card-lead">Керування комп'ютером (compmgmt.msc) — панель адміністратора, що об'єднує кілька інструментів в одному вікні: Перегляд подій, Менеджер пристроїв, Диски, Служби, Локальні користувачі.</p>

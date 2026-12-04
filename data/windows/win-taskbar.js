@@ -1,7 +1,6 @@
 window.CARDS = window.CARDS || {};
-const CARDS = window.CARDS;
 
-CARDS['win-taskbar'] = [
+window.CARDS['win-taskbar'] = [
 
   ['tb-01', 'Панель завдань — базова навігація', `
 <p class="card-lead">Панель завдань внизу екрана — головна точка доступу до всього в Windows. Тут живуть кнопка «Пуск», закріплені програми, системний трей і годинник.</p>

@@ -23,7 +23,7 @@ window.CARDS['win-netdrives'] = [
      <tr><td>Додати обліковий запис</td><td>Додати обліковий запис Windows → ввести UNC, логін, пароль</td></tr>
      <tr><td>Видалити кешовані дані</td><td>Натиснути на запис → Видалити (якщо пароль змінено)</td></tr>
      <tr><td>cmdkey /list</td><td>CMD: список збережених облікових даних</td></tr>
-     <tr><td>cmdkey /add:server /user:domain\user /pass:Password</td><td>Додати через CMD</td></tr>
+     <tr><td>cmdkey /add:server /user:domain\\user /pass:Password</td><td>Додати через CMD</td></tr>
    </table>
    <div class="card-note">⚠️ Якщо мережевий диск запитує пароль після зміни пароля облікового запису — видаліть старий запис з Credential Manager і підключіться заново. Windows кешує стару автентифікацію навіть після зміни.</div>`,
    'skilled'],
