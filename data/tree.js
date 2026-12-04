@@ -21,10 +21,12 @@ const TREE = [
             children: [
               { id: 'win-explorer', label: 'Провідник (Windows Explorer)', icon: '📁', type: 'program',
                 children: [
-                  { id: 'explorer-basics',   label: 'Базова навігація',      type: 'function', role: 'novice'  },
-                  { id: 'explorer-files',    label: 'Файлові операції',      type: 'function', role: 'user'    },
-                  { id: 'explorer-settings', label: 'Пошук і система',       type: 'function', role: 'skilled' },
-                  { id: 'explorer-advanced', label: 'Автоматизація і межі',  type: 'function', role: 'pro'     },
+                  { id: 'explorer-nav',     label: 'Навігація',              type: 'function', role: 'novice'  },
+                  { id: 'explorer-files',   label: 'Файлові операції',       type: 'function', role: 'user'    },
+                  { id: 'explorer-view',    label: 'Перегляд та сортування', type: 'function', role: 'user'    },
+                  { id: 'explorer-search',  label: 'Пошук та AQS',           type: 'function', role: 'skilled' },
+                  { id: 'explorer-props',   label: 'Властивості та атрибути',type: 'function', role: 'skilled' },
+                  { id: 'explorer-options', label: 'Параметри Провідника',   type: 'function', role: 'user'    },
                 ]
               },
               { id: 'win-taskbar',       label: 'Панель завдань + Меню «Пуск» (Win)',   icon: '🗂️', type: 'program', cards: [] },
