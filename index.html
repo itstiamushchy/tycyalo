@@ -959,6 +959,12 @@ function showNode(node) {
       ph.className = 'cards-empty';
       ph.textContent = '⚠ Картки ще не додані';
       info.appendChild(ph);
+      /* DEBUG: показуємо стан CARDS прямо в UI */
+      const dbg = document.createElement('pre');
+      dbg.style.cssText = 'font-size:10px;color:#888;margin-top:6px;white-space:pre-wrap;word-break:break-all;border:1px dashed #ccc;padding:4px;';
+      const cKeys = Object.keys(window.CARDS || {});
+      dbg.textContent = `DBG node.id="${node.id}" ref="${node.ref||'—'}"\nCARDS[id]=${JSON.stringify(window.CARDS&&window.CARDS[node.id])}\nCARDS[ref]=${JSON.stringify(window.CARDS&&window.CARDS[node.ref])}\nAll keys(${cKeys.length}): ${cKeys.join(', ')||'(порожньо)'}`;
+      info.appendChild(dbg);
     }
   }
 }
