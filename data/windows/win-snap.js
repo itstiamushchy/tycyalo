@@ -31,7 +31,7 @@ window.CARDS['win-snap'] = [
 <p class="card-lead">FancyZones — інструмент з Microsoft PowerToys. Дозволяє створити власні зони розміщення будь-якої форми, далеко за межі 6 стандартних шаблонів Windows 11.</p>
 <table class="card-table">
 <tr><th>Дія</th><th>Комбінація / спосіб</th></tr>
-<tr><td>Відкрити редактор зон</td><td><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd> (backtick, над Tab)</td></tr>
+<tr><td>Відкрити редактор зон</td><td><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>&#96;</kbd> (backtick, над Tab)</td></tr>
 <tr><td>Перетягнути вікно у зону</td><td>Утримати <kbd>Shift</kbd> + перетягнути мишею</td></tr>
 <tr><td>Перемістити між зонами</td><td><kbd>Win</kbd>+<kbd>←</kbd>/<kbd>→</kbd> (потрібен Override Windows Snap)</td></tr>
 <tr><td>Цикл вікон в одній зоні</td><td><kbd>Win</kbd>+<kbd>PgUp</kbd> / <kbd>PgDn</kbd></td></tr>
@@ -87,14 +87,14 @@ window.CARDS['win-snap'] = [
 <tr><td>1. Встановити PowerToys</td><td>Microsoft Store: пошук «PowerToys» → Встановити; або <code>winget install Microsoft.PowerToys</code></td></tr>
 <tr><td>2. Відкрити налаштування</td><td>Запустити PowerToys → лівий список → FancyZones</td></tr>
 <tr><td>3. Увімкнути</td><td>Перемикач «Enable FancyZones» → On</td></tr>
-<tr><td>4. Відкрити редактор зон</td><td>Кнопка «Launch layout editor» або <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd></td></tr>
+<tr><td>4. Відкрити редактор зон</td><td>Кнопка «Launch layout editor» або <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>&#96;</kbd></td></tr>
 <tr><td>5. Вибрати або створити layout</td><td>Вибрати шаблон зі списку або натиснути «+» для кастомного</td></tr>
 <tr><td>6. Snap вікна</td><td>Перетягнути вікно, утримуючи <kbd>Shift</kbd>, — зони підсвічуються</td></tr>
 </table>
 <div class="card-note">💡 Після встановлення PowerToys іконка з'являється в системному треї. FancyZones не замінює стандартний snap — вони працюють паралельно, якщо не увімкнено «Override Windows Snap». GitHub: <code>microsoft/PowerToys</code>.</div>`, 'novice'],
 
   ['sn-08', 'FancyZones — редактор зон: Grid і Canvas', `
-<p class="card-lead">FancyZones має два типи кастомних layout: Grid (сітка) і Canvas (вільне розміщення). Відкрити редактор: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>`</kbd>.</p>
+<p class="card-lead">FancyZones має два типи кастомних layout: Grid (сітка) і Canvas (вільне розміщення). Відкрити редактор: <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>&#96;</kbd>.</p>
 <table class="card-table">
 <tr><th>Тип / дія</th><th>Деталі</th></tr>
 <tr><td><strong>Grid</strong> — сітка</td><td>Старт: 3 рівні колонки. Зони не перекриваються, заповнюють весь екран</td></tr>
