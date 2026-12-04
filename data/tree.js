@@ -27,11 +27,11 @@ const TREE = [
                   { id: 'explorer-advanced', label: 'Автоматизація і межі',  type: 'function', role: 'pro'     },
                 ]
               },
-              { id: 'win-taskbar',       label: 'Панель завдань + Меню «Пуск»',      icon: '🗂️', type: 'program', cards: [] },
-              { id: 'win-search',        label: 'Windows Search (Win+S)',             icon: '🔍', type: 'program', cards: [] },
-              { id: 'win-snap',          label: 'Snap Layouts',                       icon: '⬛', type: 'program', cards: [] },
-              { id: 'win-desktops',      label: 'Віртуальні робочі столи (Win+Tab)', icon: '🗃️', type: 'program', cards: [] },
-              { id: 'win-notifications', label: 'Центр сповіщень (Win+N/A)',          icon: '🔔', type: 'program', cards: [] },
+              { id: 'win-taskbar',       label: 'Панель завдань + Меню «Пуск» (Win)',   icon: '🗂️', type: 'program', cards: [] },
+              { id: 'win-search',        label: 'Windows Search (Win+S)',               icon: '🔍', type: 'program', cards: [] },
+              { id: 'win-snap',          label: 'Snap Layouts + Groups + FancyZones',  icon: '⬛', type: 'program', cards: [] },
+              { id: 'win-desktops',      label: 'Task View + Віртуальні столи (Win+Tab)', icon: '🗃️', type: 'program', cards: [] },
+              { id: 'win-notifications', label: 'Сповіщення (Win+N) + Швидкі дії (Win+A)', icon: '🔔', type: 'program', cards: [] },
             ]
           },
 
