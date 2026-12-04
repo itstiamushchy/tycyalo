@@ -15,7 +15,14 @@ const TREE = [
       {
         id: 'win-os', label: 'ОС (Фундамент)', icon: '⚙️', type: 'section',
         children: [
-          { id: 'win-explorer',   label: 'Провідник (Windows Explorer)',         icon: '📁', type: 'program', cards: [] },
+          { id: 'win-explorer',   label: 'Провідник (Windows Explorer)',         icon: '📁', type: 'program',
+            children: [
+              { id: 'explorer-basics',   label: 'Базова навігація',      type: 'function', role: 'novice'  },
+              { id: 'explorer-files',    label: 'Файлові операції',      type: 'function', role: 'user'    },
+              { id: 'explorer-settings', label: 'Пошук і система',       type: 'function', role: 'skilled' },
+              { id: 'explorer-advanced', label: 'Автоматизація і межі',  type: 'function', role: 'pro'     },
+            ]
+          },
           { id: 'win-taskbar',    label: 'Панель завдань / Меню «Пуск»',          icon: '🗂️', type: 'program', cards: [] },
           { id: 'win-snap',       label: 'Snap Layouts',                          icon: '⬛', type: 'program', cards: [] },
           { id: 'win-settings',   label: 'Параметри Win+I',                       icon: '⚙️', type: 'program', cards: [] },
