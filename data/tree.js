@@ -146,71 +146,19 @@ const TREE = [
       },
 
       {
-        id: 'win-chrome', label: 'Google Chrome', icon: '🌐', type: 'section',
-        children: [
-
-          {
-            id: 'win-google-eco', label: 'Екосистема Google', icon: '🔵', type: 'tool',
-            children: [
-              {
-                id: 'gmail', label: 'Gmail', icon: '✉️', type: 'program',
-                children: [
-                  { id: 'gmail-search',  label: 'Оператори пошуку',    type: 'function' },
-                  { id: 'gmail-hotkeys', label: 'Гарячі клавіші',      type: 'function' },
-                  { id: 'gmail-format',  label: 'Форматування тексту', type: 'function' },
-                  { id: 'gmail-filters', label: 'Фільтри (правила)',    type: 'function' },
-                  { id: 'gmail-gas',     label: 'Google Apps Script',  type: 'function' },
-                ]
-              },
-              { id: 'gdrive',      label: 'Google Диск',           icon: '☁️', type: 'program', cards: [] },
-              { id: 'gdocs',       label: 'Google Документи',      icon: '📄', type: 'program', cards: [] },
-              { id: 'gsheets',     label: 'Google Таблиці',        icon: '📊', type: 'program', cards: [] },
-              { id: 'gslides',     label: 'Google Презентації',    icon: '🖥️', type: 'program', cards: [] },
-              { id: 'gcalendar',   label: 'Google Календар',       icon: '📅', type: 'program', cards: [] },
-              { id: 'gkeep',       label: 'Google Keep',           icon: '🗒️', type: 'program', cards: [] },
-              { id: 'gtranslate',  label: 'Google Перекладач',     icon: '🌍', type: 'program', cards: [] },
-            ]
-          },
-
-          {
-            id: 'win-pwa', label: 'PWA-додатки', icon: '📱', type: 'tool',
-            children: [
-              { id: 'pwa-youtube',  label: 'YouTube',       icon: '📺', type: 'program', cards: [] },
-              { id: 'pwa-telegram', label: 'Telegram Web',  icon: '✈️', type: 'program', cards: [] },
-              { id: 'pwa-notion',   label: 'Notion',        icon: '📓', type: 'program', cards: [] },
-              { id: 'pwa-canva',    label: 'Canva',         icon: '🎨', type: 'program', cards: [] },
-              { id: 'pwa-spotify',  label: 'Spotify',       icon: '🎵', type: 'program', cards: [] },
-            ]
-          },
-
-          {
-            id: 'win-extensions', label: 'Розширення Chrome', icon: '🧩', type: 'tool',
-            children: [
-              { id: 'ext-ublock',       label: 'uBlock Origin',                    icon: '🚫', type: 'program', cards: [] },
-              { id: 'ext-languagetool', label: 'LanguageTool',                     icon: '✍️', type: 'program', cards: [] },
-              { id: 'ext-savedrive',    label: 'Save to Google Drive / SingleFile', icon: '💾', type: 'program', cards: [] },
-              { id: 'ext-passwords',    label: 'Менеджер паролів Google',           icon: '🔑', type: 'program', cards: [] },
-              { id: 'ext-profiles',     label: 'Профілі користувачів',             icon: '👤', type: 'program', cards: [] },
-              { id: 'ext-devtools',     label: 'DevTools F12',                     icon: '🔧', type: 'program', cards: [] },
-            ]
-          },
-
-        ]
-      },
-
-      {
         id: 'win-clusters', label: 'Toolkit', icon: '👥', type: 'section',
         children: [
           {
             id: 'win-cl-uchenj', label: 'Початківець', icon: '🎒', type: 'cluster', role: 'novice',
             children: [
+              { id: 'wcu-chrome',    label: 'Google Chrome',                   icon: '🌐', type: 'program', role: 'novice', cards: [] },
+              { id: 'wcu-firefox',   label: 'Mozilla Firefox',                 icon: '🦊', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-zoom',      label: 'Zoom',                            icon: '📹', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-telegram',  label: 'Telegram Desktop',                icon: '✈️', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-viber',     label: 'Viber',                           icon: '💬', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-discord',   label: 'Discord',                         icon: '🎮', type: 'program', role: 'novice', cards: [] },
-              { id: 'wcu-gdocs',     label: 'Google Документи / Презентації',  icon: '📄', type: 'program', role: 'novice', cards: [] },
-              { id: 'wcu-canva',     label: 'Canva',                           icon: '🎨', type: 'program', role: 'novice', cards: [] },
-              { id: 'wcu-deepl',     label: 'DeepL / Google Перекладач',       icon: '🌍', type: 'program', role: 'novice', cards: [] },
+              { id: 'wcu-canva',     label: 'Canva Desktop',                   icon: '🎨', type: 'program', role: 'novice', cards: [] },
+              { id: 'wcu-deepl',     label: 'DeepL Desktop',                   icon: '🌍', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-geogebra',  label: 'GeoGebra',                        icon: '📐', type: 'program', role: 'novice', cards: [] },
               { id: 'wcu-7zip',      label: '7-Zip',                           icon: '🗜️', type: 'program', role: 'novice', cards: [] },
             ]
@@ -222,24 +170,23 @@ const TREE = [
               { id: 'wcs-pdf24',     label: 'PDF24 / Adobe Acrobat Reader',    icon: '📕', type: 'program', role: 'skilled', cards: [] },
               { id: 'wcs-zotero',    label: 'Zotero / Mendeley',               icon: '📚', type: 'program', role: 'skilled', cards: [] },
               { id: 'wcs-notion',    label: 'Notion / Obsidian',               icon: '📓', type: 'program', role: 'skilled', cards: [] },
-              { id: 'wcs-gcalendar', label: 'Google Календар',                 icon: '📅', type: 'program', role: 'skilled', cards: [] },
               { id: 'wcs-telegram',  label: 'Telegram Desktop',                icon: '✈️', type: 'program', role: 'skilled', cards: [] },
-              { id: 'wcs-teams',     label: 'Teams / Zoom / Meet',             icon: '📹', type: 'program', role: 'skilled', cards: [] },
+              { id: 'wcs-teams',     label: 'Teams / Zoom',                    icon: '📹', type: 'program', role: 'skilled', cards: [] },
               { id: 'wcs-vlc',       label: 'VLC Media Player',                icon: '🎬', type: 'program', role: 'skilled', cards: [] },
+              { id: 'wcs-brave',     label: 'Brave Browser',                   icon: '🦁', type: 'program', role: 'skilled', cards: [] },
             ]
           },
           {
             id: 'win-cl-homo', label: 'Користувач', icon: '🏠', type: 'cluster', role: 'user',
             children: [
-              { id: 'wch-gkeep',     label: 'Google Keep',                     icon: '🗒️', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-gcalendar', label: 'Google Календар',                 icon: '📅', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-privat24',  label: 'Приват24 / Monobank',             icon: '💳', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-portmone',  label: 'Portmone / EasyPay',              icon: '💰', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-gsheets',   label: 'Google Таблиці',                  icon: '📊', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-diia',      label: 'Дія',                             icon: '🇺🇦', type: 'program', role: 'user', cards: [] },
-              { id: 'wch-gphotos',   label: 'Google Фото',                     icon: '🖼️', type: 'program', role: 'user', cards: [] },
               { id: 'wch-vlc',       label: 'VLC Media Player',                icon: '▶️', type: 'program', role: 'user', cards: [] },
               { id: 'wch-viber',     label: 'Viber / Telegram Desktop',        icon: '💬', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-operagx',   label: 'Opera GX',                        icon: '🎮', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-spotify',   label: 'Spotify Desktop',                 icon: '🎵', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-qbittorrent', label: 'qBittorrent',                   icon: '⬇️', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-steam',     label: 'Steam',                           icon: '🎮', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-irfanview', label: 'IrfanView',                       icon: '🖼️', type: 'program', role: 'user', cards: [] },
+              { id: 'wch-skype',     label: 'Skype / WhatsApp Desktop',        icon: '📞', type: 'program', role: 'user', cards: [] },
             ]
           },
           {
@@ -258,6 +205,8 @@ const TREE = [
               { id: 'wcp-wireguard',   label: 'WireGuard / OpenVPN',             icon: '🔐', type: 'program', role: 'pro', cards: [] },
               { id: 'wcp-macrium',     label: 'Macrium Reflect / Veeam Agent',   icon: '⏱️', type: 'program', role: 'pro', cards: [] },
               { id: 'wcp-hyperv',      label: 'Hyper-V / VirtualBox / WSL2',     icon: '🖥️', type: 'program', role: 'pro', cards: [] },
+              { id: 'wcp-tor',         label: 'TOR Browser',                     icon: '🧅', type: 'program', role: 'pro', cards: [] },
+              { id: 'wcp-arc',         label: 'Arc Browser',                     icon: '🌈', type: 'program', role: 'pro', cards: [] },
             ]
           },
         ]
@@ -714,6 +663,29 @@ const TREE = [
               { id: 'gsearch-advanced',  label: 'Розширений пошук',        type: 'function' },
               { id: 'gsearch-tools',     label: 'Інструменти',             type: 'function' },
               { id: 'gsearch-shortcuts', label: 'Гарячі клавіші',          type: 'function' },
+            ]
+          },
+
+          {
+            id: 'web-pwa', label: 'PWA-додатки', icon: '📱', type: 'tool',
+            children: [
+              { id: 'pwa-youtube',  label: 'YouTube',       icon: '📺', type: 'program', cards: [] },
+              { id: 'pwa-telegram', label: 'Telegram Web',  icon: '✈️', type: 'program', cards: [] },
+              { id: 'pwa-notion',   label: 'Notion',        icon: '📓', type: 'program', cards: [] },
+              { id: 'pwa-canva',    label: 'Canva',         icon: '🎨', type: 'program', cards: [] },
+              { id: 'pwa-spotify',  label: 'Spotify',       icon: '🎵', type: 'program', cards: [] },
+            ]
+          },
+
+          {
+            id: 'web-extensions', label: 'Розширення Chrome', icon: '🧩', type: 'tool',
+            children: [
+              { id: 'ext-ublock',       label: 'uBlock Origin',                    icon: '🚫', type: 'program', cards: [] },
+              { id: 'ext-languagetool', label: 'LanguageTool',                     icon: '✍️', type: 'program', cards: [] },
+              { id: 'ext-savedrive',    label: 'Save to Google Drive / SingleFile', icon: '💾', type: 'program', cards: [] },
+              { id: 'ext-passwords',    label: 'Менеджер паролів Google',           icon: '🔑', type: 'program', cards: [] },
+              { id: 'ext-profiles',     label: 'Профілі користувачів',             icon: '👤', type: 'program', cards: [] },
+              { id: 'ext-devtools',     label: 'DevTools F12',                     icon: '🔧', type: 'program', cards: [] },
             ]
           },
 
