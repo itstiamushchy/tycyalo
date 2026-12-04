@@ -15,20 +15,111 @@ const TREE = [
       {
         id: 'win-os', label: 'ОС (Фундамент)', icon: '⚙️', type: 'section',
         children: [
-          { id: 'win-explorer',   label: 'Провідник (Windows Explorer)',         icon: '📁', type: 'program',
+
+          // ── Підгрупа 1: Оболонка ──────────────────────────────
+          { id: 'win-shell', label: 'Оболонка (Shell / Навігація)', icon: '🖥️', type: 'tool',
             children: [
-              { id: 'explorer-basics',   label: 'Базова навігація',      type: 'function', role: 'novice'  },
-              { id: 'explorer-files',    label: 'Файлові операції',      type: 'function', role: 'user'    },
-              { id: 'explorer-settings', label: 'Пошук і система',       type: 'function', role: 'skilled' },
-              { id: 'explorer-advanced', label: 'Автоматизація і межі',  type: 'function', role: 'pro'     },
+              { id: 'win-explorer', label: 'Провідник (Windows Explorer)', icon: '📁', type: 'program',
+                children: [
+                  { id: 'explorer-basics',   label: 'Базова навігація',      type: 'function', role: 'novice'  },
+                  { id: 'explorer-files',    label: 'Файлові операції',      type: 'function', role: 'user'    },
+                  { id: 'explorer-settings', label: 'Пошук і система',       type: 'function', role: 'skilled' },
+                  { id: 'explorer-advanced', label: 'Автоматизація і межі',  type: 'function', role: 'pro'     },
+                ]
+              },
+              { id: 'win-taskbar',       label: 'Панель завдань + Меню «Пуск»',      icon: '🗂️', type: 'program', cards: [] },
+              { id: 'win-search',        label: 'Windows Search (Win+S)',             icon: '🔍', type: 'program', cards: [] },
+              { id: 'win-snap',          label: 'Snap Layouts',                       icon: '⬛', type: 'program', cards: [] },
+              { id: 'win-desktops',      label: 'Віртуальні робочі столи (Win+Tab)', icon: '🗃️', type: 'program', cards: [] },
+              { id: 'win-notifications', label: 'Центр сповіщень (Win+N/A)',          icon: '🔔', type: 'program', cards: [] },
             ]
           },
-          { id: 'win-taskbar',    label: 'Панель завдань / Меню «Пуск»',          icon: '🗂️', type: 'program', cards: [] },
-          { id: 'win-snap',       label: 'Snap Layouts',                          icon: '⬛', type: 'program', cards: [] },
-          { id: 'win-settings',   label: 'Параметри Win+I',                       icon: '⚙️', type: 'program', cards: [] },
-          { id: 'win-defender',   label: 'Windows Defender',                      icon: '🛡️', type: 'program', cards: [] },
-          { id: 'win-taskmgr',    label: 'Диспетчер завдань Ctrl+Shift+Esc',      icon: '📊', type: 'program', cards: [] },
-          { id: 'win-clipboard',  label: 'Буфер обміну Win+V',                    icon: '📋', type: 'program', cards: [] },
+
+          // ── Підгрупа 2: Системний контроль ───────────────────
+          { id: 'win-sysctl', label: 'Системний контроль', icon: '🖥️', type: 'tool',
+            children: [
+              { id: 'win-settings',      label: 'Параметри (Win+I)',                  icon: '⚙️',  type: 'program', cards: [] },
+              { id: 'win-taskmgr',       label: 'Диспетчер завдань (Ctrl+Shift+Esc)', icon: '📊',  type: 'program', cards: [] },
+              { id: 'win-perfmon',       label: 'Монітор ресурсів / Perfmon',         icon: '📈',  type: 'program', cards: [] },
+              { id: 'win-eventvwr',      label: 'Перегляд подій (eventvwr.msc)',       icon: '📋',  type: 'program', cards: [] },
+              { id: 'win-taskscheduler', label: 'Планувальник завдань (taskschd.msc)', icon: '⏱️',  type: 'program', cards: [] },
+              { id: 'win-sysinfo',       label: 'Відомості про систему (msinfo32)',    icon: '🖥️',  type: 'program', cards: [] },
+              { id: 'win-compgmt',       label: 'Керування комп\'ютером (compmgmt)',   icon: '🗂️',  type: 'program', cards: [] },
+            ]
+          },
+
+          // ── Підгрупа 3: Безпека та обслуговування ────────────
+          { id: 'win-security', label: 'Безпека та обслуговування', icon: '🛡️', type: 'tool',
+            children: [
+              { id: 'win-defender',  label: 'Windows Defender + Firewall',          icon: '🛡️',  type: 'program', cards: [] },
+              { id: 'win-update',    label: 'Windows Update',                       icon: '🔄',  type: 'program', cards: [] },
+              { id: 'win-backup',    label: 'Відновлення системи / Backup',         icon: '💾',  type: 'program', cards: [] },
+              { id: 'win-bitlocker', label: 'BitLocker + Windows Hello',            icon: '🔑',  type: 'program', cards: [] },
+              { id: 'win-gpedit',    label: 'Редактор групової політики (gpedit)',   icon: '📜',  type: 'program', cards: [] },
+              { id: 'win-msconfig',  label: 'Конфігурація системи (msconfig)',       icon: '🔧',  type: 'program', cards: [] },
+            ]
+          },
+
+          // ── Підгрупа 4: Утиліти ОС ────────────────────────────
+          { id: 'win-utils', label: 'Утиліти ОС', icon: '🔧', type: 'tool',
+            children: [
+              { id: 'win-clipboard',  label: 'Буфер обміну (Win+V)',                icon: '📋',  type: 'program', cards: [] },
+              { id: 'win-powershell', label: 'PowerShell + CMD',                    icon: '💻',  type: 'program', cards: [] },
+              { id: 'win-terminal',   label: 'Windows Terminal',                    icon: '⬛',  type: 'program', cards: [] },
+              { id: 'win-regedit',    label: 'Редактор реєстру (regedit)',           icon: '🗝️',  type: 'program', cards: [] },
+              { id: 'win-diskmgmt',   label: 'Керування дисками (diskmgmt.msc)',    icon: '💿',  type: 'program', cards: [] },
+              { id: 'win-rdp',        label: 'Віддалений робочий стіл (mstsc)',     icon: '🖥️',  type: 'program', cards: [] },
+              { id: 'win-services',   label: 'Служби (services.msc)',               icon: '⚙️',  type: 'program', cards: [] },
+            ]
+          },
+
+          // ── Підгрупа 5: Про-інструменти ───────────────────────
+          { id: 'win-pro', label: 'Про-інструменти', icon: '🔬', type: 'tool',
+            children: [
+              { id: 'win-devmgmt',      label: 'Диспетчер пристроїв (devmgmt.msc)',     icon: '🔌', type: 'program', cards: [] },
+              { id: 'win-nettools',     label: 'Мережеві утиліти (netsh / netstat)',      icon: '🌐', type: 'program', cards: [] },
+              { id: 'win-netconnect',   label: 'Мережеві підключення (ncpa.cpl)',         icon: '🔗', type: 'program', cards: [] },
+              { id: 'win-sfc',          label: 'SFC + DISM (відновлення системи)',        icon: '🔧', type: 'program', cards: [] },
+              { id: 'win-diskpart',     label: 'DiskPart (CLI дисків)',                   icon: '💿', type: 'program', cards: [] },
+              { id: 'win-certmgr',      label: 'Менеджер сертифікатів (certmgr.msc)',     icon: '📜', type: 'program', cards: [] },
+              { id: 'win-secpol',       label: 'Локальна політика безпеки (secpol.msc)', icon: '🔒', type: 'program', cards: [] },
+              { id: 'win-wsl',          label: 'WSL (Windows Subsystem for Linux)',       icon: '🐧', type: 'program', cards: [] },
+              { id: 'win-hyperv',       label: 'Hyper-V (вбудована віртуалізація)',       icon: '🖥️', type: 'program', cards: [] },
+              { id: 'win-sandbox',      label: 'Windows Sandbox',                         icon: '📦', type: 'program', cards: [] },
+              { id: 'win-sysinternals', label: 'Sysinternals Suite',                      icon: '🔬', type: 'program', cards: [] },
+            ]
+          },
+
+        ]
+      },
+
+      {
+        id: 'win-fs', label: 'Файлова система', icon: '📁', type: 'section',
+        children: [
+          { id: 'win-fs-basics', label: 'Структура і навігація', icon: '🗂️', type: 'tool',
+            children: [
+              { id: 'win-dirs',      label: 'Системні каталоги Windows',           icon: '📁', type: 'program', cards: [] },
+              { id: 'win-envvars',   label: 'Змінні середовища (%PATH%, %TEMP%…)', icon: '📋', type: 'program', cards: [] },
+              { id: 'win-filetypes', label: 'Розширення і асоціації файлів',        icon: '📄', type: 'program', cards: [] },
+              { id: 'win-longpath',  label: 'Шляхи, іменування, обмеження',         icon: '🔤', type: 'program', cards: [] },
+            ]
+          },
+          { id: 'win-fs-ntfs', label: 'NTFS-можливості', icon: '⚙️', type: 'tool',
+            children: [
+              { id: 'win-acl',   label: 'Права доступу (ACL / icacls)',            icon: '🔐', type: 'program', cards: [] },
+              { id: 'win-links', label: 'Символічні посилання і Junction Points',  icon: '🔗', type: 'program', cards: [] },
+              { id: 'win-vss',   label: 'Тіньові копії (VSS / Previous Versions)', icon: '🕐', type: 'program', cards: [] },
+              { id: 'win-ads',   label: 'Alternate Data Streams (ADS)',             icon: '📎', type: 'program', cards: [] },
+              { id: 'win-efs',   label: 'Шифрування EFS (Encrypting File System)', icon: '🔑', type: 'program', cards: [] },
+            ]
+          },
+          { id: 'win-fs-network', label: 'Мережеві ресурси', icon: '🌐', type: 'tool',
+            children: [
+              { id: 'win-unc',       label: 'UNC-шляхи і SMB (\\\\server\\share)', icon: '🌐', type: 'program', cards: [] },
+              { id: 'win-netdrives', label: 'Мережеві диски і підключення',         icon: '💾', type: 'program', cards: [] },
+              { id: 'win-onedrive',  label: 'OneDrive і Files On-Demand',           icon: '☁️', type: 'program', cards: [] },
+            ]
+          },
         ]
       },
 
