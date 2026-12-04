@@ -419,6 +419,205 @@ const TREE = [
     ]
   },
 
+  // ═══════════════════════════════════════════
+  // 🌐 ВЕБ-СЕРВІСИ
+  // ═══════════════════════════════════════════
+  {
+    id: 'web', label: 'Веб-сервіси', icon: '🌐', type: 'ecosystem',
+    children: [
+
+      {
+        id: 'web-google', label: 'Google', icon: '🔵', type: 'section',
+        children: [
+
+          {
+            id: 'web-gmail', label: 'Gmail', icon: '✉️', type: 'program',
+            children: [
+              { id: 'web-gmail-search',  label: 'Оператори пошуку',    type: 'function', ref: 'gmail-search'  },
+              { id: 'web-gmail-hotkeys', label: 'Гарячі клавіші',      type: 'function', ref: 'gmail-hotkeys' },
+              { id: 'web-gmail-format',  label: 'Форматування тексту', type: 'function', ref: 'gmail-format'  },
+              { id: 'web-gmail-filters', label: 'Фільтри (правила)',    type: 'function', ref: 'gmail-filters' },
+              { id: 'web-gmail-gas',     label: 'Google Apps Script',  type: 'function', ref: 'gmail-gas'     },
+            ]
+          },
+
+          {
+            id: 'gdrive', label: 'Google Диск', icon: '☁️', type: 'program',
+            children: [
+              { id: 'gdrive-upload',    label: 'Завантаження і зберігання', type: 'function' },
+              { id: 'gdrive-organize',  label: 'Організація файлів',        type: 'function' },
+              { id: 'gdrive-share',     label: 'Спільний доступ і права',   type: 'function' },
+              { id: 'gdrive-offline',   label: 'Офлайн-режим',              type: 'function' },
+              { id: 'gdrive-shortcuts', label: 'Гарячі клавіші',            type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gdocs', label: 'Google Документи', icon: '📄', type: 'program',
+            children: [
+              { id: 'gdocs-edit',      label: 'Редагування тексту',        type: 'function' },
+              { id: 'gdocs-format',    label: 'Стилі і форматування',      type: 'function' },
+              { id: 'gdocs-comments',  label: 'Коментарі і перегляд',      type: 'function' },
+              { id: 'gdocs-collab',    label: 'Спільна робота',            type: 'function' },
+              { id: 'gdocs-shortcuts', label: 'Гарячі клавіші',            type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gsheets', label: 'Google Таблиці', icon: '📊', type: 'program',
+            children: [
+              { id: 'gsheets-data',      label: 'Введення даних',           type: 'function' },
+              { id: 'gsheets-formulas',  label: 'Формули і функції',        type: 'function' },
+              { id: 'gsheets-charts',    label: 'Діаграми',                 type: 'function' },
+              { id: 'gsheets-filter',    label: 'Фільтри і сортування',     type: 'function' },
+              { id: 'gsheets-shortcuts', label: 'Гарячі клавіші',           type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gslides', label: 'Google Презентації', icon: '📽️', type: 'program',
+            children: [
+              { id: 'gslides-slides',    label: 'Слайди і макети',          type: 'function' },
+              { id: 'gslides-animate',   label: 'Анімація і переходи',      type: 'function' },
+              { id: 'gslides-present',   label: 'Режим презентації',        type: 'function' },
+              { id: 'gslides-shortcuts', label: 'Гарячі клавіші',           type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gforms', label: 'Google Форми', icon: '📋', type: 'program',
+            children: [
+              { id: 'gforms-create',   label: 'Створення форми',            type: 'function' },
+              { id: 'gforms-types',    label: 'Типи питань',                type: 'function' },
+              { id: 'gforms-answers',  label: 'Відповіді і таблиця',        type: 'function' },
+              { id: 'gforms-access',   label: 'Налаштування доступу',       type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gcalendar', label: 'Google Календар', icon: '📅', type: 'program',
+            children: [
+              { id: 'gcalendar-events',    label: 'Події і нагадування',    type: 'function' },
+              { id: 'gcalendar-recurring', label: 'Повторювані події',      type: 'function' },
+              { id: 'gcalendar-share',     label: 'Спільні календарі',      type: 'function' },
+              { id: 'gcalendar-shortcuts', label: 'Гарячі клавіші',         type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gmeet', label: 'Google Meet', icon: '📹', type: 'program',
+            children: [
+              { id: 'gmeet-join',      label: 'Приєднання до зустрічі',    type: 'function' },
+              { id: 'gmeet-during',    label: 'Під час зустрічі',          type: 'function' },
+              { id: 'gmeet-settings',  label: 'Налаштування і якість',     type: 'function' },
+              { id: 'gmeet-shortcuts', label: 'Гарячі клавіші',            type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gkeep', label: 'Google Keep', icon: '🗒️', type: 'program',
+            children: [
+              { id: 'gkeep-notes',   label: 'Нотатки',                     type: 'function' },
+              { id: 'gkeep-labels',  label: 'Мітки і кольори',             type: 'function' },
+              { id: 'gkeep-remind',  label: 'Нагадування',                 type: 'function' },
+              { id: 'gkeep-share',   label: 'Спільний доступ',             type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gtasks', label: 'Google Завдання', icon: '✅', type: 'program',
+            children: [
+              { id: 'gtasks-tasks',   label: 'Завдання',                   type: 'function' },
+              { id: 'gtasks-lists',   label: 'Списки',                     type: 'function' },
+              { id: 'gtasks-cal',     label: 'Інтеграція з Calendar',      type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gcontacts', label: 'Google Контакти', icon: '👤', type: 'program',
+            children: [
+              { id: 'gcontacts-contacts', label: 'Контакти',               type: 'function' },
+              { id: 'gcontacts-groups',   label: 'Групи',                  type: 'function' },
+              { id: 'gcontacts-import',   label: 'Імпорт / Експорт',       type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gphotos', label: 'Google Фото', icon: '🖼️', type: 'program',
+            children: [
+              { id: 'gphotos-upload', label: 'Завантаження',               type: 'function' },
+              { id: 'gphotos-albums', label: 'Альбоми',                    type: 'function' },
+              { id: 'gphotos-search', label: 'Пошук',                      type: 'function' },
+              { id: 'gphotos-edit',   label: 'Редагування',                type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gmaps', label: 'Google Карти', icon: '🗺️', type: 'program',
+            children: [
+              { id: 'gmaps-search',   label: 'Пошук місць',                type: 'function' },
+              { id: 'gmaps-route',    label: 'Маршрути',                   type: 'function' },
+              { id: 'gmaps-offline',  label: 'Офлайн-карти',              type: 'function' },
+              { id: 'gmaps-street',   label: 'Street View',                type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gtranslate', label: 'Google Перекладач', icon: '🌍', type: 'program',
+            children: [
+              { id: 'gtranslate-text',  label: 'Переклад тексту',          type: 'function' },
+              { id: 'gtranslate-doc',   label: 'Переклад документів',      type: 'function' },
+              { id: 'gtranslate-page',  label: 'Переклад сторінок',        type: 'function' },
+              { id: 'gtranslate-conv',  label: 'Розмова',                  type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gclassroom', label: 'Google Classroom', icon: '🏫', type: 'program',
+            children: [
+              { id: 'gclassroom-courses', label: 'Курси',                  type: 'function' },
+              { id: 'gclassroom-tasks',   label: 'Завдання',               type: 'function' },
+              { id: 'gclassroom-grades',  label: 'Оцінювання',             type: 'function' },
+              { id: 'gclassroom-comm',    label: 'Комунікація',            type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gemini', label: 'Gemini', icon: '✨', type: 'program',
+            children: [
+              { id: 'gemini-prompts', label: 'Запити і підказки',          type: 'function' },
+              { id: 'gemini-files',   label: 'Робота з файлами',           type: 'function' },
+              { id: 'gemini-google',  label: 'Інтеграція з Google',        type: 'function' },
+              { id: 'gemini-ext',     label: 'Розширення',                 type: 'function' },
+            ]
+          },
+
+          {
+            id: 'youtube', label: 'YouTube', icon: '📺', type: 'program',
+            children: [
+              { id: 'youtube-search',    label: 'Пошук і перегляд',        type: 'function' },
+              { id: 'youtube-playlists', label: 'Плейлисти',               type: 'function' },
+              { id: 'youtube-channel',   label: 'Канал',                   type: 'function' },
+              { id: 'youtube-shortcuts', label: 'Гарячі клавіші',          type: 'function' },
+            ]
+          },
+
+          {
+            id: 'gsearch', label: 'Google Пошук', icon: '🔍', type: 'program',
+            children: [
+              { id: 'gsearch-operators', label: 'Оператори пошуку',        type: 'function' },
+              { id: 'gsearch-advanced',  label: 'Розширений пошук',        type: 'function' },
+              { id: 'gsearch-tools',     label: 'Інструменти',             type: 'function' },
+              { id: 'gsearch-shortcuts', label: 'Гарячі клавіші',          type: 'function' },
+            ]
+          },
+
+        ]
+      },
+
+    ]
+  },
+
 ];
 
 // ───────────────────────────────────────────
