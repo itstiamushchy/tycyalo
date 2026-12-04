@@ -680,7 +680,7 @@ kbd {
 <script src="data/windows/win-netdrives.js"></script>
 <script src="data/windows/win-onedrive.js"></script>
 <script src="data/windows/notepad.js"></script>
-<script src="data/windows/gmail.js"></script>
+<script src="data/web/gmail.js"></script>
 <script src="data/windows/win-cl-uchenj.js"></script>
 <script src="data/web/gdrive.js"></script>
 <script src="data/web/gdocs.js"></script>
@@ -930,7 +930,7 @@ function showNode(node) {
 
   /* cards */
   if (!node.children || !node.children.length) {
-    const cards = (window.CARDS && window.CARDS[node.id]) || [];
+    const cards = (window.CARDS && (window.CARDS[node.id] || window.CARDS[node.ref])) || [];
     if (cards.length) {
       const wrap = document.createElement('div');
       wrap.className = 'children-grid';
