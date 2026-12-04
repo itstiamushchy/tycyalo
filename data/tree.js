@@ -30,7 +30,14 @@ const TREE = [
         children: [
           { id: 'win-edge',       label: 'Microsoft Edge',                        icon: '🌐', type: 'program', cards: [] },
           { id: 'win-snipping',   label: 'Засіб захоплення Win+Shift+S',          icon: '✂️', type: 'program', cards: [] },
-          { id: 'win-notepad',    label: 'Notepad',                               icon: '📝', type: 'program', cards: [] },
+          { id: 'win-notepad',    label: 'Notepad',                               icon: '📝', type: 'program',
+            children: [
+              { id: 'notepad-basics',   label: 'Базові операції',       type: 'function', role: 'novice'  },
+              { id: 'notepad-files',    label: 'Робота з файлами',      type: 'function', role: 'user'    },
+              { id: 'notepad-settings', label: 'Параметри і навігація', type: 'function', role: 'skilled' },
+              { id: 'notepad-advanced', label: 'Розширені можливості',  type: 'function', role: 'pro'     },
+            ]
+          },
           { id: 'win-paint',      label: 'Paint',                                 icon: '🎨', type: 'program', cards: [] },
           { id: 'win-photos',     label: 'Фотографії (Microsoft Photos)',          icon: '🖼️', type: 'program', cards: [] },
           { id: 'win-calc',       label: 'Калькулятор',                           icon: '🧮', type: 'program', cards: [] },
